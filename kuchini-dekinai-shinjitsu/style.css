@@ -524,14 +524,16 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 .price-list { grid-template-columns: minmax(0, 1fr); }
 .discount-trigger {
   display: block;
+  width: fit-content;
   max-width: 100%;
-  min-height: 48px;
+  min-height: 56px;
   margin: 0 auto 14px;
-  padding: 8px clamp(16px, 5vw, 28px);
-  border: 1px solid var(--wine);
+  padding: 9px clamp(12px, 5vw, 26px);
+  border: 2px solid var(--wine);
   border-radius: 999px;
-  background: transparent;
+  background: #faf0de;
   color: var(--wine);
+  box-shadow: 0 2px 0 rgba(91, 38, 39, .19);
   cursor: pointer;
   text-align: center;
   font: 1rem/1.4 var(--sans);
@@ -625,6 +627,11 @@ html:has(.discount-dialog[open]) { overflow: hidden; }
   color: #514537;
   font-size: .875rem;
 }
-.discount-example { margin-top: 16px; }
-.discount-example figcaption { font-weight: 700; margin-bottom: 5px; }
-.discount-example img { border: 1px solid #dbcca9; border-radius: 4px; }
+.discount-example { margin-top: 8px; }
+.discount-example img {
+  aspect-ratio: 1005 / 260;
+  object-fit: cover;
+  object-position: center 48%;
+  border: 1px solid #dbcca9;
+  border-radius: 4px;
+}
