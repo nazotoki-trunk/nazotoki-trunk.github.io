@@ -525,6 +525,12 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 [data-booking-open] { cursor: pointer; }
 .booking-question { margin: 12px 0 16px; font-weight: 700; line-height: 1.65; }
 .booking-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.booking-destination-note {
+  margin-top: 10px;
+  color: #514537;
+  font-size: .875rem;
+  line-height: 1.55;
+}
 .booking-option {
   min-height: 48px;
   padding: 8px 12px;
@@ -632,11 +638,13 @@ html:has(.discount-dialog[open]) { overflow: hidden; }
 }
 .discount-step p { line-height: 1.65; }
 .discount-entry { color: #8c2928; white-space: nowrap; }
-.discount-step small {
-  display: block;
-  margin-top: 4px;
-  color: #514537;
-  font-size: .875rem;
+.discount-payment-note {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid #9e6058;
+  border-radius: 4px;
+  background: #fbe8e2;
+  color: var(--wine);
 }
 .discount-example { margin-top: 8px; }
 .discount-example img {
