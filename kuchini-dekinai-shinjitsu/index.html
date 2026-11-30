@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="2027年1月24日(日) 釧路・イオマンテ開催。食事と謎解きを楽しむ特別な夜。">
 <meta name="twitter:image" content="https://nazotoki-trunk.github.io/kuchini-dekinai-shinjitsu/assets/share-preview.jpg">
 <link rel="preload" href="assets/entrance-walnut.webp" as="image" media="(prefers-reduced-motion: no-preference)">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 <script src="main.js?v=8" defer></script>
 </head>
 <body>
@@ -44,7 +44,8 @@
     <div class="hero-layout">
       <div class="hero-content">
         <h1 id="title"><img src="assets/title.webp" width="957" height="470" alt="口にできない真実" fetchpriority="high"></h1>
-        <button type="button" class="button gold" data-booking-open aria-haspopup="dialog" aria-controls="booking-dialog"><span>予約はこちら</span></button>
+        <p class="booking-note" id="hero-booking-note">グループで参加される場合は、<wbr>代表者の方がまとめてご予約ください。</p>
+        <button type="button" class="button gold" data-booking-open aria-describedby="hero-booking-note" aria-haspopup="dialog" aria-controls="booking-dialog"><span>予約はこちら</span></button>
       </div>
     </div>
     <a class="scroll" href="#facts" aria-label="公演の基本情報"><i aria-hidden="true"></i></a>
@@ -207,7 +208,8 @@
         <div>
           <dt hidden>予約</dt>
           <dd class="booking" id="booking" style="grid-column: 1 / -1">
-            <button type="button" class="button gold booking-button" data-booking-open aria-haspopup="dialog" aria-controls="booking-dialog"><span>予約はこちら</span></button>
+            <p class="booking-note" id="details-booking-note">グループで参加される場合は、<wbr>代表者の方がまとめてご予約ください。</p>
+            <button type="button" class="button gold booking-button" data-booking-open aria-describedby="details-booking-note" aria-haspopup="dialog" aria-controls="booking-dialog"><span>予約はこちら</span></button>
           </dd>
         </div>
         <div class="venue-details">
