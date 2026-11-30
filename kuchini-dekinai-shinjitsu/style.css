@@ -603,18 +603,14 @@ html:has(.discount-dialog[open]) { overflow: hidden; }
   font: 1.55rem/1 var(--sans);
 }
 .discount-price {
-  margin: 10px 0 14px;
-  padding: 9px 6px 11px;
-  border-radius: 8px;
-  background: var(--wine);
-  color: #fff8e9;
+  margin: 12px 0 18px;
   text-align: center;
   line-height: 1.5;
 }
 .discount-price > p:first-child { font-size: .9rem; }
 .discount-amount {
   margin-top: 4px;
-  color: #f6dba5;
+  color: var(--wine);
   white-space: nowrap;
   line-height: 1.1;
 }
