@@ -636,8 +636,14 @@ html:has(.discount-dialog[open]) { overflow: hidden; }
 }
 .discount-step p { line-height: 1.65; }
 .discount-entry { color: #8c2928; white-space: nowrap; }
-.discount-payment-note { margin-top: 5px; }
-.discount-payment-note strong { color: var(--wine); }
+.discount-payment-note {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-left: 4px solid var(--wine);
+  background: #f4e5d9;
+  color: var(--wine);
+}
+.discount-payment-note strong { font-weight: 800; }
 .discount-example { margin-top: 8px; }
 .discount-example img {
   aspect-ratio: 1005 / 260;
