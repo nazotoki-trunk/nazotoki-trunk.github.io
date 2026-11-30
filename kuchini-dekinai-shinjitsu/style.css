@@ -188,15 +188,13 @@ section[id], #facts { scroll-margin-top: 26px; }
 
 
 .ticket-prices { grid-area: price; border-left: 1px dashed #a48455; padding: 2px 0 2px 34px; align-self: center; }
-.ticket-prices h3 { font-size: 1.16rem; margin-bottom: 14px; color: #604122; }
-.price-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
-.price-list p { display: flex; flex-direction: column; align-items: flex-start; font-weight: 700; line-height: 1.4; }
-.price-list p + p { color: var(--wine); }
-.price-list strong { font: 600 clamp(1.65rem, 4.1vw, 3.55rem)/1.1 Georgia, var(--serif); letter-spacing: -.045em; margin: 9px 0 3px; white-space: nowrap; }
-.price-list strong span { font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--serif); margin-left: .23em; }
-.price-list small { font-size: .83rem; }
-.price-note { border-top: 1px solid #a484556b; margin-top: 20px; padding-top: 13px; font-size: .93rem; }
-
+.ticket-prices h3 { font-size: 1.16rem; margin-bottom: 6px; color: #604122; }
+.ticket-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; line-height: 1.3; }
+.ticket-price strong { font: 600 clamp(1.65rem, 4.1vw, 3.55rem)/1.1 Georgia, var(--serif); letter-spacing: -.045em; white-space: nowrap; }
+.ticket-price strong span { font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--serif); margin-left: .23em; }
+.ticket-price small { font-size: .85rem; }
+.price-note { margin-top: 6px; font-size: .93rem; }
+.event-date { display: block; margin-bottom: 6px; font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
 .notice { padding: 70px 0 79px; }
 .notice-layout { display: grid; grid-template-columns: .65fr 1.35fr; gap: 42px; }
 .notice-layout h2 { font-size: clamp(1.85rem, 4vw, 3.2rem); }
@@ -265,9 +263,8 @@ section[id], #facts { scroll-margin-top: 26px; }
   .participation-steps li { padding: 12px 0 13px 4px; }
   .information { padding: 48px 0; }
   .info-frame { grid-template-areas: "head" "price" "details"; grid-template-columns: minmax(0,1fr); padding: 23px 19px 29px; gap: 20px; }
-  .ticket-prices { padding: 0; border: 0; }
-  .price-list strong { font-size: clamp(1.7rem, 8vw, 2.55rem); }
-  .price-note { margin-top: 13px; }
+  .ticket-prices { padding: 13px 15px; border: 0; background: #f4ecd8; }
+  .ticket-price strong { font-size: clamp(1.7rem, 8vw, 2.55rem); }
   .event-details > div { grid-template-columns: 3em 1fr; }
   .notice { padding: 47px 0 57px; }
   .notice-layout { grid-template-columns: 1fr; gap: 20px; }
@@ -508,7 +505,6 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 .booking-note { margin-top: 8px; color: #534631; font-size: .8rem; }
 @media (max-width: 680px) {
   .footer { padding-bottom: 72px; }
-  .price-note { margin-top: 10px; padding-top: 10px; line-height: 1.7; }
 }
 /* Booking button before the reservation link is opened. */
 .booking-button.is-preparing { cursor: default; filter: grayscale(.6) brightness(.95); }
@@ -521,7 +517,6 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 }
 
 #booking { scroll-margin-top: 24px; }
-.price-list { grid-template-columns: minmax(0, 1fr); }
 [data-booking-open] { cursor: pointer; }
 .booking-question { margin: 12px 0 16px; font-weight: 700; line-height: 1.65; }
 .booking-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
