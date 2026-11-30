@@ -523,26 +523,20 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 #booking { scroll-margin-top: 24px; }
 .price-list { grid-template-columns: minmax(0, 1fr); }
 .discount-trigger {
-  display: grid;
-  place-items: center;
-  gap: 3px;
-  width: 100%;
-  min-height: 68px;
-  margin: 0 0 12px;
-  padding: 10px 16px;
-  border: 1px solid #763d3b;
-  border-radius: 8px;
-  background: var(--wine);
-  color: #fff8e9;
-  box-shadow: 0 3px 0 #402020;
+  display: block;
+  max-width: 100%;
+  min-height: 48px;
+  margin: 0 auto 14px;
+  padding: 8px clamp(16px, 5vw, 28px);
+  border: 1px solid var(--wine);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wine);
   cursor: pointer;
   text-align: center;
   font: 1rem/1.4 var(--sans);
 }
-.discount-trigger strong { font-size: 1.125rem; }
-.discount-trigger span { color: #f6dba5; font-size: .9rem; }
-.discount-trigger:hover { background: #723435; }
-.discount-trigger:active { box-shadow: none; transform: translateY(2px); }
+.discount-trigger:hover, .discount-trigger:active { background: #eadbc3; }
 .discount-trigger:focus-visible, .discount-close:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 3px;
