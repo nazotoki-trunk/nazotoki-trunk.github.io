@@ -1,3 +1,8 @@
+const entranceHero = document.querySelector(".hero");
+if (window.scrollY < 24 && (!window.location.hash || window.location.hash === "#top")) {
+  entranceHero.classList.add("entrance-opening");
+}
+
 if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("motion");
   const reveals = new IntersectionObserver((entries, observer) => {
