@@ -267,8 +267,8 @@ section[id], #facts { scroll-margin-top: 26px; }
   .notice-groups { gap: 18px; }
   .footer { width: calc(100% - 40px); min-height: 118px; }
   .footer-brand img { width: 45px; }
-  .motion .mobile-book { display: inline-flex; position: fixed; z-index: 4; right: 12px; left: 12px; bottom: max(8px, env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
-  .motion body.show-mobile-book .mobile-book { opacity: 1; visibility: visible; }
+  .motion .mobile-book { display: inline-flex; position: fixed; z-index: 4; right: 12px; left: 12px; bottom: max(8px, env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; }
+  .motion body.show-mobile-book .mobile-book { opacity: 1; visibility: visible; transition: opacity .18s; }
 }
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none!important; transition: none!important; scroll-behavior: auto!important; }

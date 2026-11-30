@@ -9,23 +9,23 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((element) => reveals.observe(element));
 
-  // The floating button is hidden only while another booking button is on screen.
-  const bookingEndpoints = [
-    document.querySelector(".hero .button"),
-    document.querySelector(".booking-button")
-  ].filter(Boolean);
-  const visibleEndpoints = new Set();
+  const hero = document.querySelector(".hero");
+  const bookingButton = document.querySelector("#booking .booking-button");
+  let pastHero = false;
+  let bookingButtonVisible = true;
+
   const booking = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.intersectionRatio >= 0.5) {
-        visibleEndpoints.add(entry.target);
+      if (entry.target === hero) {
+        pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
       } else {
-        visibleEndpoints.delete(entry.target);
+        bookingButtonVisible = entry.isIntersecting;
       }
     }
-    document.body.classList.toggle("show-mobile-book", visibleEndpoints.size === 0);
-  }, { threshold: 0.5 });
-  bookingEndpoints.forEach((element) => booking.observe(element));
+    document.body.classList.toggle("show-mobile-book", pastHero && !bookingButtonVisible);
+  });
+  booking.observe(hero);
+  booking.observe(bookingButton);
 }
 
 
