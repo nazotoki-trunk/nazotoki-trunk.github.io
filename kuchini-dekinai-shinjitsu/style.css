@@ -635,9 +635,9 @@ html:has(.discount-dialog[open]) { overflow: hidden; }
 .discount-payment-note {
   margin-top: 9px;
   padding: 8px 10px;
-  border-left: 4px solid var(--wine);
-  background: #f4e5d9;
-  color: var(--wine);
+  border-left: 4px solid #b43f37;
+  background: #fff2eb;
+  color: #a12d29;
 }
 .discount-payment-note strong { font-weight: 800; }
 .discount-example { margin-top: 8px; }
