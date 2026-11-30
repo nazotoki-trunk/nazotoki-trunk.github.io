@@ -519,3 +519,71 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 @media (max-width: 680px) and (max-height: 620px) {
   #prices { scroll-margin-top: -40px; }
 }
+
+#booking { scroll-margin-top: 24px; }
+.price-list { grid-template-columns: minmax(0, 1fr); }
+.discount-trigger {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--bronze);
+  border-radius: 4px;
+  background: var(--ivory);
+  color: var(--forest);
+  cursor: pointer;
+  font: 700 1rem/1.5 var(--sans);
+}
+.discount-trigger:hover { background: #e8d6ab; }
+.discount-trigger:focus-visible, .discount-close:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+html:has(.discount-dialog[open]) { overflow: hidden; }
+.discount-dialog {
+  width: min(540px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--bronze);
+  border-radius: 10px;
+  background: #faf3e5;
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+.discount-dialog::backdrop { background: rgba(9, 19, 14, .76); }
+.discount-panel { padding: 0 clamp(14px, 4vw, 26px) 22px; }
+.discount-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  margin-bottom: 6px;
+  background: #faf3e5;
+  border-bottom: 1px solid #dbcca9;
+}
+.discount-header h2 { font-size: clamp(1.25rem, 5vw, 1.7rem); }
+.discount-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--bronze);
+  border-radius: 50%;
+  color: var(--forest);
+  background: transparent;
+  cursor: pointer;
+  font: 1.55rem/1 var(--sans);
+}
+.discount-panel p { line-height: 1.75; }
+.discount-panel p + p { margin-top: 10px; }
+.discount-example { margin-top: 16px; }
+.discount-example figcaption { font-weight: 700; margin-bottom: 5px; }
+.discount-example img { border: 1px solid #dbcca9; border-radius: 4px; }

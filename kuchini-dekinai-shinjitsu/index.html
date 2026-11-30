@@ -21,8 +21,8 @@
 <meta name="twitter:title" content="謎解きディナー『口にできない真実』公式サイト">
 <meta name="twitter:description" content="2027年1月24日(日) 釧路・イオマンテ開催。食事と謎解きを楽しむ特別な夜。">
 <meta name="twitter:image" content="https://nazotoki-trunk.github.io/kuchini-dekinai-shinjitsu/assets/share-preview.jpg">
-<link rel="stylesheet" href="style.css?v=26">
-<script src="main.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=27">
+<script src="main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -39,7 +39,7 @@
     <div class="hero-layout">
       <div class="hero-content">
         <h1 id="title"><img src="assets/title.webp" width="957" height="470" alt="口にできない真実" fetchpriority="high"></h1>
-        <a class="button gold" href="#prices"><span>予約する</span></a>
+        <a class="button gold" href="#booking"><span>予約する</span></a>
       </div>
     </div>
     <a class="scroll" href="#facts" aria-label="公演の基本情報"><i aria-hidden="true"></i></a>
@@ -193,6 +193,7 @@
         <div>
           <dt hidden>予約</dt>
           <dd class="booking" id="booking" style="grid-column: 1 / -1">
+            <button type="button" class="discount-trigger" aria-haspopup="dialog" aria-controls="kushiro-discount">釧路管内にお住まいの方へ</button>
             <span class="button gold booking-button is-preparing" role="link" aria-disabled="true"><span>予約受付準備中</span></span>
             <p class="booking-note"><span class="phrase">予約受付の開始まで、</span><span class="phrase">もうしばらくお待ちください。</span></p>
           </dd>
@@ -213,10 +214,9 @@
       <div class="ticket-prices" id="prices">
         <h3>金額</h3>
         <div class="price-list">
-          <p><span>一般</span><strong>8,800<span>円</span></strong><small>(税込)</small></p>
-          <p><span>釧路市民割り</span><strong>6,600<span>円</span></strong><small>(税込)</small></p>
+          <p><span>参加料金</span><strong>8,800<span>円</span></strong><small>(税込)</small></p>
         </div>
-        <p class="price-note">1名あたり・食事とドリンク込み<br>釧路市民割り：釧路市在住の方。当日受付で住所のわかる身分証をご提示ください。</p>
+        <p class="price-note">1名あたり・食事とドリンク込み</p>
       </div>
     </div>
   </section>
@@ -267,6 +267,22 @@
   <a class="footer-brand" href="#top" aria-label="ページトップへ"><span class="brand-pair" role="img" aria-label="イオマンテ × トランク"><span class="brand-iomante"></span><span class="brand-cross" aria-hidden="true">×</span><span class="brand-trunk"></span></span></a>
   <a class="back" href="#top">ページトップへ</a>
 </footer>
-<a class="mobile-book button gold" href="#prices"><span>予約する</span></a>
+<a class="mobile-book button gold" href="#booking"><span>予約する</span></a>
+<dialog class="discount-dialog" id="kushiro-discount" aria-labelledby="kushiro-discount-title">
+  <div class="discount-panel">
+    <header class="discount-header">
+      <h2 id="kushiro-discount-title">釧路割引のご案内</h2>
+      <form method="dialog">
+        <button type="submit" class="discount-close" aria-label="閉じる" autofocus>×</button>
+      </form>
+    </header>
+    <p>釧路管内にお住まいの方は、予約ページの<strong>「ご要望欄」に「釧路割引」</strong>とご記入ください。複数名が対象の場合は、対象人数もご記入ください（例「釧路割引 2名」）。</p>
+    <p>予約画面には通常料金が表示されます。当日、対象の方が住所を確認できる身分証をご提示いただくと、お会計時に<strong>お一人様6,600円（税込）</strong>になります。</p>
+    <figure class="discount-example">
+      <figcaption>ご要望欄の記入例</figcaption>
+      <img src="assets/kushiro-discount-example.webp" loading="lazy" width="1006" height="1564" alt="予約画面のご要望欄に「釧路割引」と記入した例。合計には通常料金の8,800円が表示されています。">
+    </figure>
+  </div>
+</dialog>
 </body>
 </html>

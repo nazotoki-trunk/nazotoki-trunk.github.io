@@ -28,3 +28,14 @@ if ("IntersectionObserver" in window) {
   bookingEndpoints.forEach((element) => booking.observe(element));
 }
 
+
+{
+  const dialog = document.querySelector("#kushiro-discount");
+  const trigger = document.querySelector(".discount-trigger");
+  trigger.addEventListener("click", () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
+}
+
