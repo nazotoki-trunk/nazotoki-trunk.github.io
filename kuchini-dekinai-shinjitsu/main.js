@@ -34,7 +34,6 @@ if ("IntersectionObserver" in window) {
   const title = document.querySelector("#booking-dialog-title");
   const openers = document.querySelectorAll("[data-booking-open]");
   const panels = dialog.querySelectorAll("[data-booking-step]");
-  const continueButton = dialog.querySelector('[data-booking-step="discount"] [data-booking-action="continue"]');
   const reservationUrl = dialog.dataset.reservationUrl;
   const titles = {
     question: "ご予約前の確認",
@@ -42,12 +41,6 @@ if ("IntersectionObserver" in window) {
     preparing: "予約受付準備中"
   };
   let opener;
-
-  if (reservationUrl) {
-    continueButton.disabled = false;
-    continueButton.classList.remove("is-preparing");
-    continueButton.querySelector("span").textContent = "予約サイトへ進む";
-  }
 
   function showStep(step) {
     title.textContent = titles[step];
