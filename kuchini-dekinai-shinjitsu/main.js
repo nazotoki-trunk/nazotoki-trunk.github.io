@@ -1,5 +1,12 @@
 const entranceHero = document.querySelector(".hero");
-if (window.scrollY < 24 && (!window.location.hash || window.location.hash === "#top")) {
+if (window.scrollY < 24 && (!window.location.hash || window.location.hash === "#top") &&
+    window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  function finishEntrance(event) {
+    if (event.target !== entranceHero || event.animationName !== "entrance-light") return;
+    entranceHero.classList.remove("entrance-opening");
+    entranceHero.removeEventListener("animationend", finishEntrance);
+  }
+  entranceHero.addEventListener("animationend", finishEntrance);
   entranceHero.classList.add("entrance-opening");
 }
 
