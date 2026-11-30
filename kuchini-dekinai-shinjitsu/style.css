@@ -527,7 +527,7 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
   width: fit-content;
   max-width: 100%;
   min-height: 56px;
-  margin: 0 auto 14px;
+  margin: 12px auto 0;
   padding: 9px clamp(12px, 5vw, 26px);
   border: 2px solid var(--wine);
   border-radius: 999px;
