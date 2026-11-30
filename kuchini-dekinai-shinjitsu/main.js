@@ -30,12 +30,51 @@ if ("IntersectionObserver" in window) {
 
 
 {
-  const dialog = document.querySelector("#kushiro-discount");
-  const trigger = document.querySelector(".discount-trigger");
-  trigger.addEventListener("click", () => {
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  });
-  dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
-}
+  const dialog = document.querySelector("#booking-dialog");
+  const title = document.querySelector("#booking-dialog-title");
+  const openers = document.querySelectorAll("[data-booking-open]");
+  const panels = dialog.querySelectorAll("[data-booking-step]");
+  const continueButton = dialog.querySelector('[data-booking-step="discount"] [data-booking-action="continue"]');
+  const reservationUrl = dialog.dataset.reservationUrl;
+  const titles = {
+    question: "ご予約前の確認",
+    discount: "釧路割引のご案内",
+    preparing: "予約受付準備中"
+  };
+  let opener;
 
+  if (reservationUrl) {
+    continueButton.disabled = false;
+    continueButton.classList.remove("is-preparing");
+    continueButton.querySelector("span").textContent = "予約サイトへ進む";
+  }
+
+  function showStep(step) {
+    title.textContent = titles[step];
+    panels.forEach((panel) => { panel.hidden = panel.dataset.bookingStep !== step; });
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    title.focus({ preventScroll: true });
+  }
+
+  openers.forEach((button) => {
+    button.addEventListener("click", () => {
+      opener = button;
+      showStep("question");
+    });
+  });
+
+  dialog.addEventListener("click", (event) => {
+    const action = event.target.closest("[data-booking-action]")?.dataset.bookingAction;
+    if (!action) return;
+    if (action !== "continue") {
+      showStep(action);
+    } else if (reservationUrl) {
+      window.location.assign(reservationUrl);
+    } else {
+      showStep("preparing");
+    }
+  });
+
+  dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+}

@@ -522,32 +522,35 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 
 #booking { scroll-margin-top: 24px; }
 .price-list { grid-template-columns: minmax(0, 1fr); }
-.booking-guide {
-  margin-bottom: 16px;
-  text-align: center;
-}
-.booking-guide p {
-  font-size: .9375rem;
-  line-height: 1.55;
-}
-.discount-trigger {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  min-height: 44px;
-  margin: 6px auto 0;
-  padding: 9px clamp(12px, 5vw, 26px);
-  border: 2px solid var(--wine);
-  border-radius: 999px;
+[data-booking-open] { cursor: pointer; }
+.booking-question { margin: 12px 0 16px; font-weight: 700; line-height: 1.65; }
+.booking-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.booking-option {
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--wine);
+  border-radius: 8px;
   background: #faf0de;
   color: var(--wine);
-  box-shadow: 0 2px 0 rgba(91, 38, 39, .19);
   cursor: pointer;
-  text-align: center;
-  font: 700 .9375rem/1.4 var(--sans);
+  font: 700 1rem/1.4 var(--sans);
 }
-.discount-trigger:hover, .discount-trigger:active { background: #eadbc3; }
-.discount-trigger:focus-visible, .discount-close:focus-visible {
+.booking-option:hover, .booking-option:active { background: #eadbc3; }
+.booking-dialog-actions { margin-top: 16px; }
+.booking-back {
+  display: block;
+  min-height: 44px;
+  margin: 4px auto 0;
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--wine);
+  cursor: pointer;
+  font: 700 .9375rem/1.4 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.booking-option:focus-visible, .booking-back:focus-visible, .discount-close:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 3px;
 }
