@@ -589,6 +589,7 @@ html:has(.discount-dialog[open]) { overflow: hidden; }
   border-bottom: 1px solid #dbcca9;
 }
 .discount-header h2 { font-size: clamp(1.25rem, 5vw, 1.7rem); }
+#booking-dialog-title:focus { outline: none; }
 .discount-close {
   min-width: 44px;
   min-height: 44px;
