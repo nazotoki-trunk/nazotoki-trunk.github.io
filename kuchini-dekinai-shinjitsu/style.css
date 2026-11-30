@@ -523,19 +523,26 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 #booking { scroll-margin-top: 24px; }
 .price-list { grid-template-columns: minmax(0, 1fr); }
 .discount-trigger {
-  display: block;
+  display: grid;
+  place-items: center;
+  gap: 3px;
   width: 100%;
-  min-height: 44px;
-  margin: 0 0 10px;
-  padding: 8px 16px;
-  border: 1px solid var(--bronze);
-  border-radius: 4px;
-  background: var(--ivory);
-  color: var(--forest);
+  min-height: 68px;
+  margin: 0 0 12px;
+  padding: 10px 16px;
+  border: 1px solid #763d3b;
+  border-radius: 8px;
+  background: var(--wine);
+  color: #fff8e9;
+  box-shadow: 0 3px 0 #402020;
   cursor: pointer;
-  font: 700 1rem/1.5 var(--sans);
+  text-align: center;
+  font: 1rem/1.4 var(--sans);
 }
-.discount-trigger:hover { background: #e8d6ab; }
+.discount-trigger strong { font-size: 1.125rem; }
+.discount-trigger span { color: #f6dba5; font-size: .9rem; }
+.discount-trigger:hover { background: #723435; }
+.discount-trigger:active { box-shadow: none; transform: translateY(2px); }
 .discount-trigger:focus-visible, .discount-close:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 3px;
@@ -582,8 +589,48 @@ html:has(.discount-dialog[open]) { overflow: hidden; }
   cursor: pointer;
   font: 1.55rem/1 var(--sans);
 }
-.discount-panel p { line-height: 1.75; }
-.discount-panel p + p { margin-top: 10px; }
+.discount-price {
+  margin: 12px 0 16px;
+  padding: 12px 6px 14px;
+  border-radius: 8px;
+  background: var(--wine);
+  color: #fff8e9;
+  text-align: center;
+  line-height: 1.5;
+}
+.discount-price > p:first-child { font-size: .9rem; }
+.discount-amount {
+  margin-top: 4px;
+  color: #f6dba5;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.discount-amount > span { font-size: .8rem; font-weight: 700; }
+.discount-amount strong {
+  font-size: clamp(2.25rem, 11vw, 3.4rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.discount-amount strong span { margin-left: .14em; font-size: .44em; }
+.discount-steps { display: grid; gap: 12px; }
+.discount-step {
+  padding: 9px 12px 10px;
+  border-left: 3px solid #9c772f;
+  border-radius: 0 5px 5px 0;
+  background: #f2e7cf;
+}
+.discount-step h3 {
+  margin-bottom: 3px;
+  color: var(--forest);
+  font: 700 1rem/1.45 var(--sans);
+}
+.discount-step p { line-height: 1.65; }
+.discount-entry { color: #8c2928; white-space: nowrap; }
+.discount-step small {
+  display: block;
+  margin-top: 4px;
+  color: #514537;
+  font-size: .875rem;
+}
 .discount-example { margin-top: 16px; }
 .discount-example figcaption { font-weight: 700; margin-bottom: 5px; }
 .discount-example img { border: 1px solid #dbcca9; border-radius: 4px; }

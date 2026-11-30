@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="謎解きディナー『口にできない真実』公式サイト">
 <meta name="twitter:description" content="2027年1月24日(日) 釧路・イオマンテ開催。食事と謎解きを楽しむ特別な夜。">
 <meta name="twitter:image" content="https://nazotoki-trunk.github.io/kuchini-dekinai-shinjitsu/assets/share-preview.jpg">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <script src="main.js?v=3" defer></script>
 </head>
 <body>
@@ -193,7 +193,10 @@
         <div>
           <dt hidden>予約</dt>
           <dd class="booking" id="booking" style="grid-column: 1 / -1">
-            <button type="button" class="discount-trigger" aria-haspopup="dialog" aria-controls="kushiro-discount">釧路管内にお住まいの方へ</button>
+            <button type="button" class="discount-trigger" aria-haspopup="dialog" aria-controls="kushiro-discount">
+              <strong>釧路割引のご案内</strong>
+              <span>釧路管内にお住まいの方へ</span>
+            </button>
             <span class="button gold booking-button is-preparing" role="link" aria-disabled="true"><span>予約受付準備中</span></span>
             <p class="booking-note"><span class="phrase">予約受付の開始まで、</span><span class="phrase">もうしばらくお待ちください。</span></p>
           </dd>
@@ -276,11 +279,23 @@
         <button type="submit" class="discount-close" aria-label="閉じる" autofocus>×</button>
       </form>
     </header>
-    <p>釧路管内にお住まいの方は、予約ページの<strong>「ご要望欄」に「釧路割引」</strong>とご記入ください。複数名が対象の場合は、対象人数もご記入ください（例「釧路割引 2名」）。</p>
-    <p>予約画面には通常料金が表示されます。当日、対象の方が住所を確認できる身分証をご提示いただくと、お会計時に<strong>お一人様6,600円（税込）</strong>になります。</p>
+    <div class="discount-price">
+      <p>釧路管内にお住まいの方の参加料金</p>
+      <p class="discount-amount"><span>お一人様</span> <strong>6,600<span>円</span></strong> <span>（税込）</span></p>
+    </div>
+    <div class="discount-steps">
+      <section class="discount-step" aria-labelledby="discount-reservation">
+        <h3 id="discount-reservation">ご予約時</h3>
+        <p>予約ページの「ご要望欄」に、<strong class="discount-entry">釧路割引 1名</strong> のように対象人数をご記入ください。</p>
+      </section>
+      <section class="discount-step" aria-labelledby="discount-payment">
+        <h3 id="discount-payment">当日のお会計</h3>
+        <p>対象の方は、住所を確認できる身分証をご提示ください。<small>予約画面の合計は通常料金で表示されます。</small></p>
+      </section>
+    </div>
     <figure class="discount-example">
       <figcaption>ご要望欄の記入例</figcaption>
-      <img src="assets/kushiro-discount-example.webp" loading="lazy" width="1006" height="1564" alt="予約画面のご要望欄に「釧路割引」と記入した例。合計には通常料金の8,800円が表示されています。">
+      <img src="assets/kushiro-discount-example.webp?v=2" loading="lazy" width="1005" height="1565" alt="予約画面のご要望欄に「釧路割引 1名」と記入した例。合計には通常料金の8,800円が表示されています。">
     </figure>
   </div>
 </dialog>
