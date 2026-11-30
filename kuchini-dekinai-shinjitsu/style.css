@@ -522,12 +522,20 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
 
 #booking { scroll-margin-top: 24px; }
 .price-list { grid-template-columns: minmax(0, 1fr); }
+.booking-guide {
+  margin-bottom: 16px;
+  text-align: center;
+}
+.booking-guide p {
+  font-size: .9375rem;
+  line-height: 1.55;
+}
 .discount-trigger {
   display: block;
   width: fit-content;
   max-width: 100%;
-  min-height: 56px;
-  margin: 12px auto 0;
+  min-height: 44px;
+  margin: 6px auto 0;
   padding: 9px clamp(12px, 5vw, 26px);
   border: 2px solid var(--wine);
   border-radius: 999px;
@@ -536,7 +544,7 @@ main section p .phrase, .notice-list li .phrase { display: inline; }
   box-shadow: 0 2px 0 rgba(91, 38, 39, .19);
   cursor: pointer;
   text-align: center;
-  font: 1rem/1.4 var(--sans);
+  font: 700 .9375rem/1.4 var(--sans);
 }
 .discount-trigger:hover, .discount-trigger:active { background: #eadbc3; }
 .discount-trigger:focus-visible, .discount-close:focus-visible {
