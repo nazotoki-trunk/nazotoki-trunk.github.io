@@ -26,7 +26,6 @@ a { color: inherit; }
 .page-head > * { width: min(960px, 100%); margin-inline: auto; }
 .event-name { font-size: .8125rem; letter-spacing: .08em; }
 .page-head h1 { font: 600 clamp(1.5rem, 5.5vw, 2.1rem)/1.35 var(--serif); letter-spacing: .04em; }
-.lead { margin-top: 8px; font-size: .9375rem; }
 
 main { width: min(960px, 100%); margin: 0 auto; padding: 18px 14px 48px; }
 .sheet { margin-top: 12px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); }
