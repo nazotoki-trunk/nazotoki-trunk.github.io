@@ -4,8 +4,8 @@ figures は図版名ごとの {"w", "h", "v", "vm"}（表示幅・高さと、�
 """
 from html import escape
 
-CSS_V = "6"
-JS_V = "4"
+CSS_V = "7"
+JS_V = "5"
 
 
 def render_body(item, figures):
@@ -38,47 +38,24 @@ def render_step(step, figures):
     )
 
 
-def render_puzzle(p, figures):
-    lead = f'\n  <p class="puzzle-lead">{escape(p["lead"])}</p>' if p.get("lead") else ""
-    steps = "\n".join(render_step(s, figures) for s in p["steps"])
-    return f"""<section class="puzzle" id="{p['id']}" data-group="{p['group']}" aria-labelledby="{p['id']}-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="{p['id']}-title">{escape(p['name'])}</h2>{lead}
-  <ol class="steps">
-{steps}
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>"""
-
-
-def is_inline(p):
-    """ヒントが1段階だけで確認もない項目は、一覧の中でその場で開く。"""
-    return len(p["steps"]) == 1 and not p["steps"][0]["confirm"]
-
-
-def render_inline_pick(p, figures):
-    step = p["steps"][0]
+def render_item(p, figures):
+    """1項目＝一覧の中で開くカード。開くと1段階目が出て、続きはカード内のボタンで出す。"""
     wide = ' class="wide"' if p.get("wide") else ""
     mark = f'<span class="pick-mark" aria-hidden="true">{escape(p["mark"])}</span>' if p.get("mark") else ""
-    body = "\n        ".join(render_body(b, figures) for b in step["body"])
+    single = " is-single" if len(p["steps"]) == 1 else ""
+    lead = f'      <p class="item-lead">{escape(p["lead"])}</p>\n' if p.get("lead") else ""
+    steps = "\n".join(render_step(s, figures) for s in p["steps"])
     return (
-        f'    <li{wide}><details class="pick-details" id="{p["id"]}" data-label="{escape(step["label"])}">\n'
+        f'    <li{wide}><details class="item{single}" id="{p["id"]}">\n'
         f'      <summary class="pick">{mark}'
         f'<span class="pick-text"><span class="pick-name">{escape(p["name"])}</span>'
         f'<span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>\n'
-        f'      <div class="step-body inline-hint">\n        {body}\n      </div>\n'
+        f'      <div class="item-body">\n{lead}'
+        f'      <ol class="steps">\n{steps}\n      </ol>\n'
+        f'      <button class="next" type="button" hidden></button>\n'
+        f'      <p class="end-note" hidden>この項目のヒントは以上です</p>\n'
+        f"      </div>\n"
         f"    </details></li>"
-    )
-
-
-def render_pick(p):
-    wide = ' class="wide"' if p.get("wide") else ""
-    mark = f'<span class="pick-mark" aria-hidden="true">{escape(p["mark"])}</span>' if p.get("mark") else ""
-    return (
-        f'    <li{wide}><a class="pick" href="#{p["id"]}">{mark}'
-        f'<span class="pick-text"><span class="pick-name">{escape(p["name"])}</span>'
-        f'<span class="pick-state"></span></span></a></li>'
     )
 
 
@@ -102,7 +79,7 @@ NEXT_PICK_BUTTON = (
 def render_group(index, group, puzzles, grid, sequential, figures):
     gid, label, lock = group
     members = [p for p in puzzles if p["group"] == gid]
-    picks = "\n".join(render_inline_pick(p, figures) if is_inline(p) else render_pick(p) for p in members)
+    picks = "\n".join(render_item(p, figures) for p in members)
     grid_cls = "picks grid" if grid else "picks"
     is_sequential = gid in sequential
     seq_attr = " data-sequential" if is_sequential else ""
@@ -117,7 +94,6 @@ def render_group(index, group, puzzles, grid, sequential, figures):
 def render_page(lead, groups, puzzles, grid, figures, sequential):
     tabs = "\n".join(render_tab(i, g) for i, g in enumerate(groups))
     panels = "\n".join(render_group(i, g, puzzles, grid, sequential, figures) for i, g in enumerate(groups))
-    sections = "\n".join(render_puzzle(p, figures) for p in puzzles if not is_inline(p))
     return f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -145,7 +121,6 @@ def render_page(lead, groups, puzzles, grid, figures, sequential):
   </div>
 {panels}
 </section>
-{sections}
 </main>
 <dialog class="ask" id="ask" aria-labelledby="ask-message">
   <form method="dialog">

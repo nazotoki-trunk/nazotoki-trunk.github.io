@@ -3,9 +3,7 @@ const ZOOM_SCALES = [1, 1.5, 2, 3, 4];
 /* ---------- Zoom viewer for hint figures ---------- */
 
 function figureTitle(link) {
-  const puzzle = link.closest(".puzzle");
-  if (puzzle) return puzzle.querySelector("h2").textContent;
-  return link.closest(".pick-details").querySelector(".pick-name").textContent;
+  return link.closest(".item").querySelector(".pick-name").textContent;
 }
 
 function readFigure(link) {
@@ -105,57 +103,63 @@ function askWithBrowser(text, noteText) {
   return Promise.resolve(window.confirm(`${text}\n${noteText}`));
 }
 
-/* ---------- Step-by-step hints ---------- */
+/* ---------- Step-by-step hints inside each item card ---------- */
 
-function closedSteps(puzzle) {
-  return Array.from(puzzle.querySelectorAll(".step:not(.is-open)"));
+function closedSteps(item) {
+  return Array.from(item.querySelectorAll(".step:not(.is-open)"));
 }
 
-function openedSteps(puzzle) {
-  return Array.from(puzzle.querySelectorAll(".step.is-open"));
+function openedSteps(item) {
+  return Array.from(item.querySelectorAll(".step.is-open"));
 }
 
-function renderNextButton(puzzle) {
-  const button = puzzle.querySelector(".next");
-  const nextStep = closedSteps(puzzle)[0];
-  puzzle.querySelector(".end-note").hidden = Boolean(nextStep);
+function renderNextButton(item) {
+  const button = item.querySelector(".next");
+  const nextStep = closedSteps(item)[0];
+  item.querySelector(".end-note").hidden = Boolean(nextStep);
   button.hidden = !nextStep;
   if (!nextStep) return;
   button.textContent = `${nextStep.dataset.label}を見る`;
   button.classList.toggle("is-answer", nextStep.hasAttribute("data-confirm"));
 }
 
-function renderPickState(puzzle) {
-  const state = document.querySelector(`.pick[href="#${puzzle.id}"] .pick-state`);
-  const lastOpened = openedSteps(puzzle).pop();
-  if (state) state.textContent = lastOpened ? `${lastOpened.dataset.label}まで表示中` : "";
+function renderPickState(item) {
+  if (item.classList.contains("is-single")) return;
+  const lastOpened = openedSteps(item).pop();
+  item.querySelector(".pick-state").textContent = lastOpened ? `${lastOpened.dataset.label}まで表示中` : "";
 }
 
-function openStep(puzzle, step) {
+function openStep(item, step) {
   step.classList.add("is-open");
-  renderNextButton(puzzle);
-  renderPickState(puzzle);
+  renderNextButton(item);
+  renderPickState(item);
+}
+
+async function revealNextStep(item, ask) {
+  const step = closedSteps(item)[0];
+  if (!step) return;
+  if (step.hasAttribute("data-confirm") && !(await ask(step.dataset.confirm, NOTE_AFTER_SHOWING))) return;
+  openStep(item, step);
   step.querySelector("h3").focus();
 }
 
-async function revealNextStep(puzzle, ask) {
-  const step = closedSteps(puzzle)[0];
-  if (!step) return;
-  if (step.hasAttribute("data-confirm") && !(await ask(step.dataset.confirm, NOTE_AFTER_SHOWING))) return;
-  openStep(puzzle, step);
+function showFirstStep(item) {
+  const first = closedSteps(item)[0];
+  if (openedSteps(item).length === 0 && first && !first.hasAttribute("data-confirm")) openStep(item, first);
 }
 
-function setupPuzzle(puzzle, ask) {
-  puzzle.querySelectorAll(".step h3").forEach((heading) => { heading.tabIndex = -1; });
-  puzzle.querySelector(".next").addEventListener("click", () => revealNextStep(puzzle, ask));
-  renderNextButton(puzzle);
+function onItemToggle(item) {
+  if (item.open) showFirstStep(item);
+}
+
+function setupItem(item, ask) {
+  item.querySelectorAll(".step h3").forEach((heading) => { heading.tabIndex = -1; });
+  item.querySelector(".next").addEventListener("click", () => revealNextStep(item, ask));
+  item.addEventListener("toggle", () => onItemToggle(item));
+  renderNextButton(item);
 }
 
 /* ---------- Tabs for each handout ---------- */
-
-function findTab(groupId) {
-  return document.querySelector(`.tab[data-group="${groupId}"]`);
-}
 
 function isUnlocked(tab) {
   return !tab.hasAttribute("data-lock");
@@ -194,59 +198,17 @@ function renderNextPickButton(group) {
 }
 
 function revealNextPick(group) {
-  const item = lockedPicks(group)[0];
-  if (!item) return;
-  item.classList.remove("is-locked");
+  const entry = lockedPicks(group)[0];
+  if (!entry) return;
+  entry.classList.remove("is-locked");
   renderNextPickButton(group);
-  item.querySelector(".pick").focus();
+  entry.querySelector(".pick").focus();
 }
 
 function setupSequentialGroup(group) {
-  Array.from(group.querySelectorAll(".picks > li")).slice(1).forEach((item) => item.classList.add("is-locked"));
+  Array.from(group.querySelectorAll(".picks > li")).slice(1).forEach((entry) => entry.classList.add("is-locked"));
   group.querySelector(".next-pick").addEventListener("click", () => revealNextPick(group));
   renderNextPickButton(group);
-}
-
-function isPickLocked(puzzle) {
-  const pick = document.querySelector(`.pick[href="#${puzzle.id}"]`);
-  return Boolean(pick && pick.closest("li.is-locked"));
-}
-
-/* ---------- Items whose single hint opens in the list ---------- */
-
-function markInlineShown(details) {
-  if (details.open) details.querySelector(".pick-state").textContent = `${details.dataset.label}まで表示中`;
-}
-
-function setupInlinePick(details) {
-  details.addEventListener("toggle", () => markInlineShown(details));
-}
-
-/* ---------- List / puzzle views ---------- */
-
-function findPuzzle(hash) {
-  const id = decodeURIComponent(hash.slice(1));
-  const target = id && document.getElementById(id);
-  return target && target.classList.contains("puzzle") ? target : null;
-}
-
-function findOpenPuzzle(hash) {
-  const puzzle = findPuzzle(hash);
-  return puzzle && isUnlocked(findTab(puzzle.dataset.group)) && !isPickLocked(puzzle) ? puzzle : null;
-}
-
-function showView(list, puzzles) {
-  const current = findOpenPuzzle(location.hash);
-  list.hidden = Boolean(current);
-  puzzles.forEach((puzzle) => { puzzle.classList.toggle("is-current", puzzle === current); });
-  window.scrollTo(0, 0);
-  if (current) current.querySelector("h2").focus();
-}
-
-function setupViews(list, puzzles) {
-  puzzles.forEach((puzzle) => { puzzle.querySelector("h2").tabIndex = -1; });
-  window.addEventListener("hashchange", () => showView(list, puzzles));
-  showView(list, puzzles);
 }
 
 {
@@ -257,10 +219,7 @@ function setupViews(list, puzzles) {
 
   setupTabs(ask);
   document.querySelectorAll(".group[data-sequential]").forEach((group) => setupSequentialGroup(group));
-  document.querySelectorAll(".pick-details").forEach((details) => setupInlinePick(details));
-  const puzzles = Array.from(document.querySelectorAll(".puzzle"));
-  puzzles.forEach((puzzle) => setupPuzzle(puzzle, ask));
-  setupViews(document.querySelector("#list"), puzzles);
+  document.querySelectorAll(".item").forEach((item) => setupItem(item, ask));
 
   if (canUseDialog) bindFigureLinks(createZoomViewer(zoomDialog));
 }

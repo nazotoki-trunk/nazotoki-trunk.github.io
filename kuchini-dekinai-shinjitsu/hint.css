@@ -46,23 +46,20 @@ main { width: min(720px, 100%); margin: 0 auto; padding: 18px 14px 56px; }
 .pick-name { font-weight: 700; line-height: 1.45; }
 .pick-state { color: var(--wine); font-size: .8125rem; font-weight: 600; line-height: 1.4; }
 .pick-state:empty { display: none; }
-a.pick::after { content: "›"; margin-left: auto; padding-left: 8px; color: var(--muted); font-size: 1.6rem; font-weight: 400; line-height: 1; }
 
-/* Items whose single hint opens in the list */
+/* Each item opens in place; its hints appear inside the card */
 summary.pick { list-style: none; cursor: pointer; }
 summary.pick::-webkit-details-marker { display: none; }
-.pick-toggle { flex: none; margin-left: auto; padding: 4px 12px; border: 1.5px solid var(--forest); border-radius: 999px; background: var(--forest); color: #f6ead2; font-size: .8125rem; font-weight: 700; line-height: 1.5; }
+.pick-toggle { flex: none; margin-left: auto; padding: 4px 12px; border: 1.5px solid var(--forest); border-radius: 999px; background: var(--forest); color: #f6ead2; font-size: .8125rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .pick-toggle::before { content: "ヒントを見る ▼"; }
-.pick-details[open] .pick-toggle { background: var(--card); color: var(--ink); }
-.pick-details[open] .pick-toggle::before { content: "閉じる ▲"; }
-.pick-details[open] > summary.pick { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.inline-hint { border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 8px 8px; background: #fff; }
-
-/* One puzzle */
-.puzzle + .puzzle { margin-top: 40px; }
-.back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); font-size: .9375rem; font-weight: 600; text-decoration: none; }
-.puzzle h2 { margin-top: 14px; font: 600 clamp(1.35rem, 5vw, 1.7rem)/1.4 var(--serif); letter-spacing: .03em; }
-.puzzle-lead { margin-top: 6px; color: var(--muted); }
+.item[open] .pick-toggle { background: var(--card); color: var(--ink); }
+.item[open] .pick-toggle::before { content: "閉じる ▲"; }
+.item[open] > summary.pick { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.item[open] .pick-state { display: none; }
+.item-body { padding: 14px; border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 8px 8px; background: var(--paper); }
+.item-lead { margin-bottom: 12px; color: var(--muted); }
+.item-body .steps { margin-top: 0; }
+.is-single .step h3, .is-single .end-note { display: none; }
 
 .steps { display: grid; gap: 14px; margin-top: 16px; padding: 0; list-style: none; }
 .step { border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); overflow: hidden; }
@@ -77,14 +74,12 @@ summary.pick::-webkit-details-marker { display: none; }
 .fig-link:hover { border-color: var(--ink); }
 .step figcaption { margin-top: 4px; color: var(--muted); font-size: .8125rem; text-align: right; }
 
-.next { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 8px; background: var(--forest); color: #f6ead2; font-size: 1.0625rem; font-weight: 700; letter-spacing: .04em; cursor: pointer; }
+.next { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 14px; padding: 10px 16px; border: 0; border-radius: 8px; background: var(--forest); color: #f6ead2; font-size: 1.0625rem; font-weight: 700; letter-spacing: .04em; cursor: pointer; }
 .next.is-answer { background: var(--wine); }
 .next:active { transform: translateY(1px); }
 .end-note { margin-top: 16px; color: var(--muted); font-size: .875rem; text-align: center; }
 
-/* Without JavaScript every hint stays readable; with it, one puzzle and its opened steps show. */
-.js .puzzle:not(.is-current) { display: none; }
-.js .puzzle + .puzzle { margin-top: 0; }
+/* Without JavaScript every hint in an opened card stays readable; with it, steps appear one by one. */
 .js .step:not(.is-open) { display: none; }
 .js .steps:not(:has(.is-open)) { display: none; }
 
