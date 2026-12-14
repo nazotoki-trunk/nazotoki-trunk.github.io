@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#10261b">
 <title>ヒント｜謎解きディナー『口にできない真実』</title>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="../hint.css?v=2">
+<link rel="stylesheet" href="../hint.css?v=3">
 <script src="../hint.js?v=2" defer></script>
 </head>
 <body>
@@ -20,13 +20,13 @@
 <section id="list" aria-label="ヒント一覧">
   <p class="lead">わからない項目を選んでください。ヒントは<strong>1段階ずつ</strong>表示されます。新しい資料が配られたら、下のボタンで切り替えてください。</p>
   <div class="tabs" role="group" aria-label="配布資料">
-    <button type="button" class="tab" data-group="env1" aria-controls="group-env1" aria-pressed="true"><span>1つ目の封筒</span></button>
-    <button type="button" class="tab" data-group="env2" aria-controls="group-env2" aria-pressed="false" data-lock="2つ目の封筒を受け取りましたか？"><span>2つ目の封筒</span><small>配布後</small></button>
+    <button type="button" class="tab" data-group="env1" aria-controls="group-env1" aria-pressed="true"><span>捜査資料１</span></button>
+    <button type="button" class="tab" data-group="env2" aria-controls="group-env2" aria-pressed="false" data-lock="捜査資料２を受け取りましたか？"><span>捜査資料２</span><small>配布後</small></button>
     <button type="button" class="tab" data-group="memo" aria-controls="group-memo" aria-pressed="false" data-lock="手帳とメモを受け取りましたか？"><span>手帳とメモ</span><small>配布後</small></button>
-    <button type="button" class="tab" data-group="final" aria-controls="group-final" aria-pressed="false" data-lock="最終捜査の資料を受け取りましたか？"><span>最終捜査</span><small>配布後</small></button>
+    <button type="button" class="tab" data-group="final" aria-controls="group-final" aria-pressed="false" data-lock="犯人特定報告書を受け取りましたか？"><span>犯人特定報告書</span><small>配布後</small></button>
   </div>
   <div class="group" id="group-env1" data-group="env1">
-  <h2 class="group-title">1つ目の封筒</h2>
+  <h2 class="group-title">捜査資料１</h2>
   <ul class="picks">
     <li><a class="pick" href="#report-1"><span class="pick-text"><span class="pick-name">被害者情報報告書１</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#report-2"><span class="pick-text"><span class="pick-name">被害者情報報告書２</span><span class="pick-state"></span></span></a></li>
@@ -37,7 +37,7 @@
   </ul>
   </div>
   <div class="group" id="group-env2" data-group="env2">
-  <h2 class="group-title">2つ目の封筒（配布後）</h2>
+  <h2 class="group-title">捜査資料２（配布後）</h2>
   <ul class="picks">
     <li><a class="pick" href="#hayashi-job"><span class="pick-text"><span class="pick-name">林友恵の職業</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#hayashi-age"><span class="pick-text"><span class="pick-name">林友恵の年齢</span><span class="pick-state"></span></span></a></li>
@@ -59,7 +59,7 @@
   </ul>
   </div>
   <div class="group" id="group-final" data-group="final">
-  <h2 class="group-title">最終捜査（配布後）</h2>
+  <h2 class="group-title">犯人特定報告書（配布後）</h2>
   <ul class="picks">
     <li><a class="pick" href="#culprit"><span class="pick-text"><span class="pick-name">犯人の名前</span><span class="pick-state"></span></span></a></li>
   </ul>

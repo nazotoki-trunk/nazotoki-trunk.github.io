@@ -107,8 +107,8 @@ main { width: min(720px, 100%); margin: 0 auto; padding: 18px 14px 56px; }
 
 /* Handout tabs: later handouts open only after a confirmation. */
 .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 16px; }
-.tabs:has(> .tab:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
 .tab { display: grid; place-content: center; gap: 2px; min-height: 56px; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 700; line-height: 1.35; cursor: pointer; }
+.tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tab small { font-size: .75rem; font-weight: 600; }
 .tab[data-lock] { border-style: dashed; color: var(--muted); }
 .tab[data-lock] small::before { content: "🔒 "; }
