@@ -82,7 +82,24 @@ function bindSheetLinks(viewer) {
   });
 }
 
+function prefetchSheetPreviews() {
+  if (navigator.connection?.saveData) return;
+  document.querySelectorAll(".sheet-link img").forEach((preview) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.src = preview.currentSrc || preview.src;
+  });
+}
+
+function schedulePrefetch() {
+  const start = () => (window.requestIdleCallback || setTimeout)(prefetchSheetPreviews);
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+}
+
 {
+  schedulePrefetch();
+
   const dialog = document.querySelector("#zoom");
   if (dialog && typeof dialog.showModal === "function") {
     bindSheetLinks(createZoomViewer(dialog));
