@@ -2,11 +2,17 @@ const ZOOM_SCALES = [1, 1.5, 2, 3, 4];
 
 /* ---------- Zoom viewer for hint figures ---------- */
 
+function figureTitle(link) {
+  const puzzle = link.closest(".puzzle");
+  if (puzzle) return puzzle.querySelector("h2").textContent;
+  return link.closest(".pick-details").querySelector(".pick-name").textContent;
+}
+
 function readFigure(link) {
   const preview = link.querySelector("img");
   return {
     src: link.href,
-    title: link.closest(".puzzle").querySelector("h2").textContent,
+    title: figureTitle(link),
     alt: preview.alt,
     ratio: preview.width / preview.height
   };
@@ -78,7 +84,6 @@ function bindFigureLinks(viewer) {
 
 const NOTE_AFTER_SHOWING = "一度表示すると、閉じても内容は見えたままになります。";
 const NOTE_BEFORE_HANDOUT = "まだ受け取っていない場合は「やめる」を押してください。";
-const NOTE_BEFORE_QUESTION = "まだ届いていない場合は「やめる」を押してください。";
 
 function createAsker(dialog) {
   const message = dialog.querySelector(".ask-message");
@@ -188,28 +193,33 @@ function renderNextPickButton(group) {
   group.querySelector(".next-pick").hidden = lockedPicks(group).length === 0;
 }
 
-function previousPickName(item) {
-  return item.previousElementSibling.querySelector(".pick-name").textContent;
-}
-
-async function revealNextPick(group, ask) {
+function revealNextPick(group) {
   const item = lockedPicks(group)[0];
   if (!item) return;
-  if (!(await ask(`「${previousPickName(item)}」の次の質問は届いていますか？`, NOTE_BEFORE_QUESTION))) return;
   item.classList.remove("is-locked");
   renderNextPickButton(group);
   item.querySelector(".pick").focus();
 }
 
-function setupSequentialGroup(group, ask) {
+function setupSequentialGroup(group) {
   Array.from(group.querySelectorAll(".picks > li")).slice(1).forEach((item) => item.classList.add("is-locked"));
-  group.querySelector(".next-pick").addEventListener("click", () => revealNextPick(group, ask));
+  group.querySelector(".next-pick").addEventListener("click", () => revealNextPick(group));
   renderNextPickButton(group);
 }
 
 function isPickLocked(puzzle) {
   const pick = document.querySelector(`.pick[href="#${puzzle.id}"]`);
   return Boolean(pick && pick.closest("li.is-locked"));
+}
+
+/* ---------- Items whose single hint opens in the list ---------- */
+
+function markInlineShown(details) {
+  if (details.open) details.querySelector(".pick-state").textContent = `${details.dataset.label}まで表示中`;
+}
+
+function setupInlinePick(details) {
+  details.addEventListener("toggle", () => markInlineShown(details));
 }
 
 /* ---------- List / puzzle views ---------- */
@@ -246,7 +256,8 @@ function setupViews(list, puzzles) {
   const ask = canUseDialog ? createAsker(askDialog).ask : askWithBrowser;
 
   setupTabs(ask);
-  document.querySelectorAll(".group[data-sequential]").forEach((group) => setupSequentialGroup(group, ask));
+  document.querySelectorAll(".group[data-sequential]").forEach((group) => setupSequentialGroup(group));
+  document.querySelectorAll(".pick-details").forEach((details) => setupInlinePick(details));
   const puzzles = Array.from(document.querySelectorAll(".puzzle"));
   puzzles.forEach((puzzle) => setupPuzzle(puzzle, ask));
   setupViews(document.querySelector("#list"), puzzles);

@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#10261b">
 <title>ヒント｜謎解きディナー『口にできない真実』</title>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="../hint.css?v=5">
-<script src="../hint.js?v=3" defer></script>
+<link rel="stylesheet" href="../hint.css?v=6">
+<script src="../hint.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -29,56 +29,114 @@
   <div class="group" id="group-env1" data-group="env1">
   <h2 class="group-title">捜査資料１のヒント</h2>
   <ul class="picks">
-    <li><a class="pick" href="#report-1"><span class="pick-text"><span class="pick-name">被害者情報報告書１</span><span class="pick-state"></span></span></a></li>
+    <li><details class="pick-details" id="report-1" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">被害者情報報告書１</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>名刺に書いてある氏名を確認しよう</p>
+      </div>
+    </details></li>
     <li><a class="pick" href="#report-2"><span class="pick-text"><span class="pick-name">被害者情報報告書２</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#report-3"><span class="pick-text"><span class="pick-name">被害者情報報告書３</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#report-4"><span class="pick-text"><span class="pick-name">被害者情報報告書４</span><span class="pick-state"></span></span></a></li>
+    <li><details class="pick-details" id="report-3" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">被害者情報報告書３</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>名刺のQRコードから「地域青年ネットワークつむぎ」の情報と処方箋を見よう</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="report-4" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">被害者情報報告書４</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>スマートフォンのホーム画面（コピー）を見よう</p>
+      </div>
+    </details></li>
   </ul>
   </div>
   <div class="group" id="group-env2" data-group="env2" data-sequential>
   <h2 class="group-title">捜査資料２のヒント</h2>
   <ul class="picks">
-    <li><a class="pick" href="#hayashi-job"><span class="pick-text"><span class="pick-name">林友恵の職業</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#hayashi-age"><span class="pick-text"><span class="pick-name">林友恵の年齢</span><span class="pick-state"></span></span></a></li>
+    <li><details class="pick-details" id="hayashi-job" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">林友恵の職業</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>処方箋を見よう</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="hayashi-age" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">林友恵の年齢</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>予約システムとメッセージアプリ画面（コピー）を見よう</p>
+      </div>
+    </details></li>
     <li><a class="pick" href="#medicine"><span class="pick-text"><span class="pick-name">大原啓介が直前に飲んだ薬の名前</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#allergy"><span class="pick-text"><span class="pick-name">大原啓介のアレルギー</span><span class="pick-state"></span></span></a></li>
+    <li><details class="pick-details" id="allergy" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">大原啓介のアレルギー</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>アレルギー検査報告書と大原啓介の年代を見比べよう</p>
+      </div>
+    </details></li>
   </ul>
-  <button type="button" class="next-pick" hidden><span>次の質問のヒント</span><small>影山から届いたら</small></button>
+  <button type="button" class="next-pick" hidden><span>次の質問が届いたら押す</span><small>ヒントの項目が1つ増えます</small></button>
   </div>
   <div class="group" id="group-memo" data-group="memo" data-sequential>
   <h2 class="group-title">手帳とメモのヒント</h2>
   <ul class="picks">
     <li><a class="pick" href="#memo"><span class="pick-text"><span class="pick-name">手帳のメモ</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#real-age"><span class="pick-text"><span class="pick-name">大原啓介の本当の年齢</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#changed-info"><span class="pick-text"><span class="pick-name">大原啓介の変わる情報</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#allergy-change"><span class="pick-text"><span class="pick-name">何アレルギーに変わるか</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#ate"><span class="pick-text"><span class="pick-name">大原啓介が口にしたもの</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#from-to"><span class="pick-text"><span class="pick-name">「〇〇から〇〇」</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#tampering"><span class="pick-text"><span class="pick-name">改ざんに使われていたもの</span><span class="pick-state"></span></span></a></li>
-    <li><a class="pick" href="#hayashi-home"><span class="pick-text"><span class="pick-name">林友恵の住居の特徴</span><span class="pick-state"></span></span></a></li>
+    <li><details class="pick-details" id="real-age" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">大原啓介の本当の年齢</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>日記の１ページ目の情報と地域青年ネットワークつむぎの「会員資格･卒業制度」の情報を見比べよう</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="changed-info" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">大原啓介の変わる情報</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>大原啓介の間違った年齢をもとに割り出した情報はなかっただろうか</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="allergy-change" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">何アレルギーに変わるか</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>大原啓介の本当の年齢とアレルギー検査報告書の「年代別陽性判定基準値」を見比べよう</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="ate" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">大原啓介が口にしたもの</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>自分のテーブルの上にあるものを捜査してみよう</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="from-to" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">「〇〇から〇〇」</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>モンテイアスペシャルのラベルとモンテイアスペシャルのWebページを見比べよう</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="tampering" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">改ざんに使われていたもの</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>モンテイアスペシャルのラベルに追加されている跡に見覚えはないだろうか</p>
+        <p>あなたはどこかで同じ跡を見たはずだ</p>
+      </div>
+    </details></li>
+    <li><details class="pick-details" id="hayashi-home" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">林友恵の住居の特徴</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>電子お薬手帳アプリ画面（コピー）をよく見てみよう</p>
+      </div>
+    </details></li>
   </ul>
-  <button type="button" class="next-pick" hidden><span>次の質問のヒント</span><small>影山から届いたら</small></button>
+  <button type="button" class="next-pick" hidden><span>次の質問が届いたら押す</span><small>ヒントの項目が1つ増えます</small></button>
   </div>
   <div class="group" id="group-final" data-group="final">
   <h2 class="group-title">報告書のヒント</h2>
   <ul class="picks">
-    <li><a class="pick" href="#culprit"><span class="pick-text"><span class="pick-name">犯人の名前</span><span class="pick-state"></span></span></a></li>
+    <li><details class="pick-details" id="culprit" data-label="ヒント">
+      <summary class="pick"><span class="pick-text"><span class="pick-name">犯人の名前</span><span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>
+      <div class="step-body inline-hint">
+        <p>まずマエストロ紹介を見ると、男性が3人しかいないので「かいと」「拓也」「シェフ」に絞られる</p>
+        <p>ここから先は自分たちの力で犯人を見つけよう</p>
+      </div>
+    </details></li>
   </ul>
   </div>
-</section>
-<section class="puzzle" id="report-1" data-group="env1" aria-labelledby="report-1-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="report-1-title">被害者情報報告書１</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>名刺に書いてある氏名を確認しよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
 <section class="puzzle" id="report-2" data-group="env1" aria-labelledby="report-2-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
@@ -102,62 +160,6 @@
       <div class="step-body">
         <p>「かけるもの」のタイルを選ぶ</p>
         <figure><a class="fig-link" href="img/tile-2.webp?v=331d27b5"><img src="img/tile-2-m.webp?v=18b679e2" width="900" height="1278" alt="4つのヒント。暗くなっていない部分を読もう（かっぱとうさぎの絵）／「め」が「ね」になっているから？（まみむねも）／かるた→肩、はなし→橋、こたえ→？／「め」と「く」の間に山と石の絵" loading="lazy"></a><figcaption>タップで拡大</figcaption></figure>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="report-3" data-group="env1" aria-labelledby="report-3-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="report-3-title">被害者情報報告書３</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>名刺のQRコードから「地域青年ネットワークつむぎ」の情報と処方箋を見よう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="report-4" data-group="env1" aria-labelledby="report-4-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="report-4-title">被害者情報報告書４</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>スマートフォンのホーム画面（コピー）を見よう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="hayashi-job" data-group="env2" aria-labelledby="hayashi-job-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="hayashi-job-title">林友恵の職業</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>処方箋を見よう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="hayashi-age" data-group="env2" aria-labelledby="hayashi-age-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="hayashi-age-title">林友恵の年齢</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>予約システムとメッセージアプリ画面（コピー）を見よう</p>
       </div>
     </li>
   </ol>
@@ -219,20 +221,6 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="allergy" data-group="env2" aria-labelledby="allergy-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="allergy-title">大原啓介のアレルギー</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>アレルギー検査報告書と大原啓介の年代を見比べよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
 <section class="puzzle" id="memo" data-group="memo" aria-labelledby="memo-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="memo-title">手帳のメモ</h2>
@@ -288,120 +276,6 @@
         <figure><a class="fig-link" href="img/memo-8.webp?v=963e2ec8"><img src="img/memo-8-m.webp?v=a4cd9ee6" width="900" height="1112" alt="手帳の暗証番号メモをすべて埋めた図。ムラサキ、ツマサキ、ゲツメン、スイメン、ドサンコ、シサンカ、クレヨン、ミサンガ、ネオンガイ、イロメガネ。暗証番号は「メガネのイロ」デー" loading="lazy"></a><figcaption>タップで拡大</figcaption></figure>
         <p>全て埋めると上のようになる</p>
         <p>メガネの色は再び被害者のテーブルに行って確認しよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="real-age" data-group="memo" aria-labelledby="real-age-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="real-age-title">大原啓介の本当の年齢</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>日記の１ページ目の情報と地域青年ネットワークつむぎの「会員資格･卒業制度」の情報を見比べよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="changed-info" data-group="memo" aria-labelledby="changed-info-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="changed-info-title">大原啓介の変わる情報</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>大原啓介の間違った年齢をもとに割り出した情報はなかっただろうか</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="allergy-change" data-group="memo" aria-labelledby="allergy-change-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="allergy-change-title">何アレルギーに変わるか</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>大原啓介の本当の年齢とアレルギー検査報告書の「年代別陽性判定基準値」を見比べよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="ate" data-group="memo" aria-labelledby="ate-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="ate-title">大原啓介が口にしたもの</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>自分のテーブルの上にあるものを捜査してみよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="from-to" data-group="memo" aria-labelledby="from-to-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="from-to-title">「〇〇から〇〇」</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>モンテイアスペシャルのラベルとモンテイアスペシャルのWebページを見比べよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="tampering" data-group="memo" aria-labelledby="tampering-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="tampering-title">改ざんに使われていたもの</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>モンテイアスペシャルのラベルに追加されている跡に見覚えはないだろうか</p>
-        <p>あなたはどこかで同じ跡を見たはずだ</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="hayashi-home" data-group="memo" aria-labelledby="hayashi-home-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="hayashi-home-title">林友恵の住居の特徴</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>電子お薬手帳アプリ画面（コピー）をよく見てみよう</p>
-      </div>
-    </li>
-  </ol>
-  <button class="next" type="button" hidden></button>
-  <p class="end-note" hidden>この項目のヒントは以上です</p>
-</section>
-<section class="puzzle" id="culprit" data-group="final" aria-labelledby="culprit-title">
-  <a class="back" href="#list">← 一覧へ戻る</a>
-  <h2 id="culprit-title">犯人の名前</h2>
-  <ol class="steps">
-    <li class="step" data-label="ヒント">
-      <h3>ヒント</h3>
-      <div class="step-body">
-        <p>まずマエストロ紹介を見ると、男性が3人しかいないので「かいと」「拓也」「シェフ」に絞られる</p>
-        <p>ここから先は自分たちの力で犯人を見つけよう</p>
       </div>
     </li>
   </ol>

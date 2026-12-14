@@ -4,8 +4,8 @@ figures は図版名ごとの {"w", "h", "v", "vm"}（表示幅・高さと、�
 """
 from html import escape
 
-CSS_V = "5"
-JS_V = "3"
+CSS_V = "6"
+JS_V = "4"
 
 
 def render_body(item, figures):
@@ -52,6 +52,26 @@ def render_puzzle(p, figures):
 </section>"""
 
 
+def is_inline(p):
+    """ヒントが1段階だけで確認もない項目は、一覧の中でその場で開く。"""
+    return len(p["steps"]) == 1 and not p["steps"][0]["confirm"]
+
+
+def render_inline_pick(p, figures):
+    step = p["steps"][0]
+    wide = ' class="wide"' if p.get("wide") else ""
+    mark = f'<span class="pick-mark" aria-hidden="true">{escape(p["mark"])}</span>' if p.get("mark") else ""
+    body = "\n        ".join(render_body(b, figures) for b in step["body"])
+    return (
+        f'    <li{wide}><details class="pick-details" id="{p["id"]}" data-label="{escape(step["label"])}">\n'
+        f'      <summary class="pick">{mark}'
+        f'<span class="pick-text"><span class="pick-name">{escape(p["name"])}</span>'
+        f'<span class="pick-state"></span></span><span class="pick-toggle" aria-hidden="true"></span></summary>\n'
+        f'      <div class="step-body inline-hint">\n        {body}\n      </div>\n'
+        f"    </details></li>"
+    )
+
+
 def render_pick(p):
     wide = ' class="wide"' if p.get("wide") else ""
     mark = f'<span class="pick-mark" aria-hidden="true">{escape(p["mark"])}</span>' if p.get("mark") else ""
@@ -75,14 +95,14 @@ def render_tab(index, group):
 
 NEXT_PICK_BUTTON = (
     '  <button type="button" class="next-pick" hidden>'
-    "<span>次の質問のヒント</span><small>影山から届いたら</small></button>\n"
+    "<span>次の質問が届いたら押す</span><small>ヒントの項目が1つ増えます</small></button>\n"
 )
 
 
-def render_group(index, group, puzzles, grid, sequential):
+def render_group(index, group, puzzles, grid, sequential, figures):
     gid, label, lock = group
     members = [p for p in puzzles if p["group"] == gid]
-    picks = "\n".join(render_pick(p) for p in members)
+    picks = "\n".join(render_inline_pick(p, figures) if is_inline(p) else render_pick(p) for p in members)
     grid_cls = "picks grid" if grid else "picks"
     is_sequential = gid in sequential
     seq_attr = " data-sequential" if is_sequential else ""
@@ -96,8 +116,8 @@ def render_group(index, group, puzzles, grid, sequential):
 
 def render_page(lead, groups, puzzles, grid, figures, sequential):
     tabs = "\n".join(render_tab(i, g) for i, g in enumerate(groups))
-    panels = "\n".join(render_group(i, g, puzzles, grid, sequential) for i, g in enumerate(groups))
-    sections = "\n".join(render_puzzle(p, figures) for p in puzzles)
+    panels = "\n".join(render_group(i, g, puzzles, grid, sequential, figures) for i, g in enumerate(groups))
+    sections = "\n".join(render_puzzle(p, figures) for p in puzzles if not is_inline(p))
     return f"""<!doctype html>
 <html lang="ja">
 <head>
