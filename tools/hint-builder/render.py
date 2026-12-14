@@ -4,7 +4,7 @@ figures は図版名ごとの {"w", "h", "v", "vm"}（表示幅・高さと、�
 """
 from html import escape
 
-CSS_V = "4"
+CSS_V = "5"
 JS_V = "3"
 
 
@@ -84,13 +84,12 @@ def render_group(index, group, puzzles, grid, sequential):
     members = [p for p in puzzles if p["group"] == gid]
     picks = "\n".join(render_pick(p) for p in members)
     grid_cls = "picks grid" if grid else "picks"
-    after = "（配布後）" if lock else ""
     is_sequential = gid in sequential
     seq_attr = " data-sequential" if is_sequential else ""
     next_button = NEXT_PICK_BUTTON if is_sequential else ""
     return (
         f'  <div class="group" id="group-{gid}" data-group="{gid}"{seq_attr}>\n'
-        f'  <h2 class="group-title">{escape(label)}{after}</h2>\n'
+        f'  <h2 class="group-title">{escape(label)}のヒント</h2>\n'
         f'  <ul class="{grid_cls}">\n{picks}\n  </ul>\n{next_button}  </div>'
     )
 
@@ -120,7 +119,8 @@ def render_page(lead, groups, puzzles, grid, figures, sequential):
 <main id="main">
 <section id="list" aria-label="ヒント一覧">
   <p class="lead">{lead}</p>
-  <div class="tabs" role="group" aria-label="配布資料">
+  <p class="tabs-label" id="tabs-label">配られた資料</p>
+  <div class="tabs" role="group" aria-labelledby="tabs-label">
 {tabs}
   </div>
 {panels}
