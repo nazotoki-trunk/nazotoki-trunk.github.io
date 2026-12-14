@@ -185,6 +185,9 @@ ACT2_GROUPS = [
     ("final", "報告書", "報告書を受け取りましたか？"),
 ]
 
+# 影山からの質問が1つずつ届くタブ。項目は質問の順に並べ、届いた分だけ見せる。
+SEQUENTIAL_GROUPS = {"env2", "memo"}
+
 PAGES = [
     ("h1-a8c504", "わからない謎を選んでください。ヒントは<strong>1段階ずつ</strong>表示されます。答えは確認してから表示されます。" + LEAD_TABS, ACT1_GROUPS, ACT1, True),
     ("h2-1380a8", "わからない項目を選んでください。ヒントは<strong>1段階ずつ</strong>表示されます。" + LEAD_TABS, ACT2_GROUPS, ACT2, False),

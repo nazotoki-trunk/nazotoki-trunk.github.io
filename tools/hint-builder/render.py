@@ -4,8 +4,8 @@ figures は図版名ごとの {"w", "h", "v", "vm"}（表示幅・高さと、�
 """
 from html import escape
 
-CSS_V = "3"
-JS_V = "2"
+CSS_V = "4"
+JS_V = "3"
 
 
 def render_body(item, figures):
@@ -73,22 +73,31 @@ def render_tab(index, group):
     )
 
 
-def render_group(index, group, puzzles, grid):
+NEXT_PICK_BUTTON = (
+    '  <button type="button" class="next-pick" hidden>'
+    "<span>次の質問のヒント</span><small>影山から届いたら</small></button>\n"
+)
+
+
+def render_group(index, group, puzzles, grid, sequential):
     gid, label, lock = group
     members = [p for p in puzzles if p["group"] == gid]
     picks = "\n".join(render_pick(p) for p in members)
     grid_cls = "picks grid" if grid else "picks"
     after = "（配布後）" if lock else ""
+    is_sequential = gid in sequential
+    seq_attr = " data-sequential" if is_sequential else ""
+    next_button = NEXT_PICK_BUTTON if is_sequential else ""
     return (
-        f'  <div class="group" id="group-{gid}" data-group="{gid}">\n'
+        f'  <div class="group" id="group-{gid}" data-group="{gid}"{seq_attr}>\n'
         f'  <h2 class="group-title">{escape(label)}{after}</h2>\n'
-        f'  <ul class="{grid_cls}">\n{picks}\n  </ul>\n  </div>'
+        f'  <ul class="{grid_cls}">\n{picks}\n  </ul>\n{next_button}  </div>'
     )
 
 
-def render_page(lead, groups, puzzles, grid, figures):
+def render_page(lead, groups, puzzles, grid, figures, sequential):
     tabs = "\n".join(render_tab(i, g) for i, g in enumerate(groups))
-    panels = "\n".join(render_group(i, g, puzzles, grid) for i, g in enumerate(groups))
+    panels = "\n".join(render_group(i, g, puzzles, grid, sequential) for i, g in enumerate(groups))
     sections = "\n".join(render_puzzle(p, figures) for p in puzzles)
     return f"""<!doctype html>
 <html lang="ja">

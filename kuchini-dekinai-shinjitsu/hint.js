@@ -78,6 +78,7 @@ function bindFigureLinks(viewer) {
 
 const NOTE_AFTER_SHOWING = "一度表示すると、閉じても内容は見えたままになります。";
 const NOTE_BEFORE_HANDOUT = "まだ受け取っていない場合は「やめる」を押してください。";
+const NOTE_BEFORE_QUESTION = "まだ届いていない場合は「やめる」を押してください。";
 
 function createAsker(dialog) {
   const message = dialog.querySelector(".ask-message");
@@ -177,6 +178,40 @@ function setupTabs(ask) {
   selectTab(tabs, tabs[0]);
 }
 
+/* ---------- Items revealed one question at a time ---------- */
+
+function lockedPicks(group) {
+  return Array.from(group.querySelectorAll(".picks > li.is-locked"));
+}
+
+function renderNextPickButton(group) {
+  group.querySelector(".next-pick").hidden = lockedPicks(group).length === 0;
+}
+
+function previousPickName(item) {
+  return item.previousElementSibling.querySelector(".pick-name").textContent;
+}
+
+async function revealNextPick(group, ask) {
+  const item = lockedPicks(group)[0];
+  if (!item) return;
+  if (!(await ask(`「${previousPickName(item)}」の次の質問は届いていますか？`, NOTE_BEFORE_QUESTION))) return;
+  item.classList.remove("is-locked");
+  renderNextPickButton(group);
+  item.querySelector(".pick").focus();
+}
+
+function setupSequentialGroup(group, ask) {
+  Array.from(group.querySelectorAll(".picks > li")).slice(1).forEach((item) => item.classList.add("is-locked"));
+  group.querySelector(".next-pick").addEventListener("click", () => revealNextPick(group, ask));
+  renderNextPickButton(group);
+}
+
+function isPickLocked(puzzle) {
+  const pick = document.querySelector(`.pick[href="#${puzzle.id}"]`);
+  return Boolean(pick && pick.closest("li.is-locked"));
+}
+
 /* ---------- List / puzzle views ---------- */
 
 function findPuzzle(hash) {
@@ -187,7 +222,7 @@ function findPuzzle(hash) {
 
 function findOpenPuzzle(hash) {
   const puzzle = findPuzzle(hash);
-  return puzzle && isUnlocked(findTab(puzzle.dataset.group)) ? puzzle : null;
+  return puzzle && isUnlocked(findTab(puzzle.dataset.group)) && !isPickLocked(puzzle) ? puzzle : null;
 }
 
 function showView(list, puzzles) {
@@ -211,6 +246,7 @@ function setupViews(list, puzzles) {
   const ask = canUseDialog ? createAsker(askDialog).ask : askWithBrowser;
 
   setupTabs(ask);
+  document.querySelectorAll(".group[data-sequential]").forEach((group) => setupSequentialGroup(group, ask));
   const puzzles = Array.from(document.querySelectorAll(".puzzle"));
   puzzles.forEach((puzzle) => setupPuzzle(puzzle, ask));
   setupViews(document.querySelector("#list"), puzzles);

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from content import PAGES
+from content import PAGES, SEQUENTIAL_GROUPS
 from render import render_page
 
 SITE = Path(__file__).resolve().parents[2] / "kuchini-dekinai-shinjitsu"
@@ -63,7 +63,7 @@ def build_page(folder, lead, groups, puzzles, grid, src_dir):
     if src_dir is not None:
         copy_figures(src_dir, out / "img", names)
     figures = {name: read_figure(out / "img", name) for name in names}
-    html = render_page(lead, groups, puzzles, grid, figures)
+    html = render_page(lead, groups, puzzles, grid, figures, SEQUENTIAL_GROUPS)
     (out / "index.html").write_text(html, encoding="utf-8")
     print("wrote", out / "index.html")
 
