@@ -23,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      # tools/ はヒントページを作り直すための道具。サイトとしては公開しない。
+      - name: Leave tools out of the site
+        run: rm -rf tools
       - uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_attempt }}
