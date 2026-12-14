@@ -32,49 +32,49 @@ def answer(*body):
 
 
 ACT1 = [
-    {"id": "a", "group": "ad", "mark": "A", "name": "謎A", "steps": [
+    {"id": "a", "group": "ad", "name": "謎A", "steps": [
         hint("ヒント",
              para("ナポリタンの材料はメニューに記載されている"),
              para("リストを埋めると以下のようになる"),
              fig("a-hint", "リスト：サツマイモ、パンプキン、インゲン、キャベツ、サトイモ、ピーマン", narrow=True)),
         answer(answer_word("ピント"), fig("a-ans", "謎Aの答えの解説図")),
     ]},
-    {"id": "b", "group": "ad", "mark": "B", "name": "謎B", "steps": [
+    {"id": "b", "group": "ad", "name": "謎B", "steps": [
         hint("ヒント",
              para("①④⑦、③②⑤に入る文字は以下のようになる"),
              fig("b-hint", "魚の絵。頭の部分が①④⑦で「アタマ」、全体が③②⑤で「サカナ」"),
              para("①～⑩に入る文字はすべてア段のようだ")),
         answer(answer_word("ハラワタ"), fig("b-ans", "謎Bの答えの解説図")),
     ]},
-    {"id": "c", "group": "ad", "mark": "C", "name": "謎C", "steps": [
+    {"id": "c", "group": "ad", "name": "謎C", "steps": [
         hint("ヒント",
              para("条件を満たすルートは以下のようになる"),
              para("曲がったところに書いてある文字を読もう"),
              fig("c-hint", "条件を満たすルートを赤い線で示した迷路の図")),
         answer(answer_word("マルノミ"), fig("c-ans", "謎Cの答えの解説図")),
     ]},
-    {"id": "d", "group": "ad", "mark": "D", "name": "謎D", "steps": [
+    {"id": "d", "group": "ad", "name": "謎D", "steps": [
         hint("ヒント（1/2）",
              para("「もも」は逆から読んでも「もも」なので４つのマスには「PINK」あるいは「KNIP」が入る"),
              fig("d-hint1", "「もも」の4つのマスの上にPINK、下にKNIP。つまり、星印のマスに入るのは「P」か「K」になる")),
         hint("ヒント（2/2）", para("「PかK」を色々な言い方に変えてみよう")),
         answer(answer_word("ポーク"), fig("d-ans", "謎Dの答えの解説図")),
     ]},
-    {"id": "e", "group": "eh", "mark": "E", "name": "謎E", "steps": [
+    {"id": "e", "group": "eh", "name": "謎E", "steps": [
         hint("ヒント", para("ショップカードと問題用紙を使ってブロッコリーを２つ作ろう")),
         answer(answer_word("カニ"), fig("e-ans", "謎Eの答えの解説図")),
     ]},
-    {"id": "f", "group": "eh", "mark": "F", "name": "謎F", "steps": [
+    {"id": "f", "group": "eh", "name": "謎F", "steps": [
         hint("ヒント", para("マエストロ紹介で緑色に書かれた「スタンダード持ち」をワインマエストロに見せてもらい、写真を撮ろう")),
         answer(answer_word("カエル"), fig("f-ans", "謎Fの答えの解説図")),
     ]},
-    {"id": "g", "group": "eh", "mark": "G", "name": "謎G", "steps": [
+    {"id": "g", "group": "eh", "name": "謎G", "steps": [
         hint("ヒント",
              para("メニューを見て、アルコールのイラストと組み合わせを見よう"),
              para("問題用紙にある6つの飲み物のボトルに描かれた黒い模様に注目しよう")),
         answer(answer_word("ホップ"), fig("g-ans", "謎Gの答えの解説図")),
     ]},
-    {"id": "h", "group": "eh", "mark": "H", "name": "謎H", "steps": [
+    {"id": "h", "group": "eh", "name": "謎H", "steps": [
         hint("ヒント", para("メニューを見て、緑色のハチを探して間を見よう")),
         answer(answer_word("ドリア"), fig("h-ans", "謎Hの答えの解説図")),
     ]},

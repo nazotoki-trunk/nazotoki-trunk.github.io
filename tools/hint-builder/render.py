@@ -4,7 +4,7 @@ figures は図版名ごとの {"w", "h", "v", "vm"}（表示幅・高さと、�
 """
 from html import escape
 
-CSS_V = "7"
+CSS_V = "8"
 JS_V = "5"
 
 

@@ -38,21 +38,21 @@ main { width: min(720px, 100%); margin: 0 auto; padding: 18px 14px 56px; }
 .picks { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
 .picks.grid { grid-template-columns: repeat(2, 1fr); }
 .picks .wide { grid-column: 1 / -1; }
-.pick { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); text-decoration: none; }
+.pick { position: relative; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 12px 10px 16px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); text-decoration: none; }
 .pick:hover { background: #fff; }
 .pick:active { transform: translateY(1px); }
 .pick-mark { flex: none; display: inline-grid; place-items: center; min-width: 2.2em; height: 2.2em; padding: 0 .4em; border-radius: 6px; background: var(--forest); color: #f6ead2; font-weight: 700; line-height: 1; }
 .pick-text { display: grid; min-width: 0; }
-.pick-name { font-weight: 700; line-height: 1.45; }
+.pick-name { font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
 .pick-state { color: var(--wine); font-size: .8125rem; font-weight: 600; line-height: 1.4; }
 .pick-state:empty { display: none; }
 
 /* Each item opens in place; its hints appear inside the card */
 summary.pick { list-style: none; cursor: pointer; }
 summary.pick::-webkit-details-marker { display: none; }
-.pick-toggle { flex: none; margin-left: auto; padding: 4px 12px; border: 1.5px solid var(--forest); border-radius: 999px; background: var(--forest); color: #f6ead2; font-size: .8125rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.pick-toggle { flex: none; margin-left: auto; padding: 3px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: .8125rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .pick-toggle::before { content: "ヒントを見る ▼"; }
-.item[open] .pick-toggle { background: var(--card); color: var(--ink); }
+.item[open] .pick-toggle { border-color: var(--forest); background: var(--forest); color: #f6ead2; }
 .item[open] .pick-toggle::before { content: "閉じる ▲"; }
 .item[open] > summary.pick { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .item[open] .pick-state { display: none; }
