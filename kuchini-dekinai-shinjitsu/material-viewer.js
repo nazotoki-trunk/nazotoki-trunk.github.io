@@ -82,50 +82,7 @@ function bindSheetLinks(viewer) {
   });
 }
 
-function selectSheetTab(tabs, selected) {
-  tabs.forEach((tab) => {
-    const isSelected = tab === selected;
-    tab.setAttribute("aria-selected", String(isSelected));
-    tab.tabIndex = isSelected ? 0 : -1;
-    document.getElementById(tab.getAttribute("aria-controls")).hidden = !isSelected;
-  });
-}
-
-function neighborTab(tabs, current, key) {
-  const last = tabs.length - 1;
-  const index = tabs.indexOf(current);
-  const targets = {
-    ArrowRight: tabs[index === last ? 0 : index + 1],
-    ArrowLeft: tabs[index === 0 ? last : index - 1],
-    Home: tabs[0],
-    End: tabs[last]
-  };
-  return targets[key];
-}
-
-function bindSheetTabs(tablist, emptyNote) {
-  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-
-  function choose(tab) {
-    selectSheetTab(tabs, tab);
-    emptyNote.hidden = true;
-  }
-
-  tabs[0].tabIndex = 0;
-  tabs.forEach((tab) => tab.addEventListener("click", () => choose(tab)));
-  tablist.addEventListener("keydown", (event) => {
-    const next = neighborTab(tabs, event.target, event.key);
-    if (!next) return;
-    event.preventDefault();
-    next.focus();
-    choose(next);
-  });
-}
-
 {
-  const tablist = document.querySelector(".sheet-tabs");
-  if (tablist) bindSheetTabs(tablist, document.querySelector(".sheet-empty"));
-
   const dialog = document.querySelector("#zoom");
   if (dialog && typeof dialog.showModal === "function") {
     bindSheetLinks(createZoomViewer(dialog));
