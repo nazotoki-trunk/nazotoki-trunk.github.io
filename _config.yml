@@ -1,0 +1,3 @@
+# GitHub Pages の標準の公開（Jekyll）で、道具のフォルダをサイトに含めない
+exclude:
+  - tools
