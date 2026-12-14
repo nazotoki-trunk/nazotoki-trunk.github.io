@@ -76,11 +76,16 @@ function bindFigureLinks(viewer) {
 
 /* ---------- Confirmation before answers ---------- */
 
+const NOTE_AFTER_SHOWING = "一度表示すると、閉じても内容は見えたままになります。";
+const NOTE_BEFORE_HANDOUT = "まだ受け取っていない場合は「やめる」を押してください。";
+
 function createAsker(dialog) {
   const message = dialog.querySelector(".ask-message");
+  const note = dialog.querySelector(".ask-note");
   return {
-    ask(text) {
+    ask(text, noteText) {
       message.textContent = text;
+      note.textContent = noteText;
       dialog.returnValue = "";
       dialog.showModal();
       return new Promise((resolve) => {
@@ -90,8 +95,8 @@ function createAsker(dialog) {
   };
 }
 
-function askWithBrowser(text) {
-  return Promise.resolve(window.confirm(text));
+function askWithBrowser(text, noteText) {
+  return Promise.resolve(window.confirm(`${text}\n${noteText}`));
 }
 
 /* ---------- Step-by-step hints ---------- */
@@ -130,7 +135,7 @@ function openStep(puzzle, step) {
 async function revealNextStep(puzzle, ask) {
   const step = closedSteps(puzzle)[0];
   if (!step) return;
-  if (step.hasAttribute("data-confirm") && !(await ask(step.dataset.confirm))) return;
+  if (step.hasAttribute("data-confirm") && !(await ask(step.dataset.confirm, NOTE_AFTER_SHOWING))) return;
   openStep(puzzle, step);
 }
 
@@ -138,6 +143,38 @@ function setupPuzzle(puzzle, ask) {
   puzzle.querySelectorAll(".step h3").forEach((heading) => { heading.tabIndex = -1; });
   puzzle.querySelector(".next").addEventListener("click", () => revealNextStep(puzzle, ask));
   renderNextButton(puzzle);
+}
+
+/* ---------- Tabs for each handout ---------- */
+
+function findTab(groupId) {
+  return document.querySelector(`.tab[data-group="${groupId}"]`);
+}
+
+function isUnlocked(tab) {
+  return !tab.hasAttribute("data-lock");
+}
+
+function selectTab(tabs, selected) {
+  tabs.forEach((tab) => {
+    const isSelected = tab === selected;
+    tab.setAttribute("aria-pressed", String(isSelected));
+    document.getElementById(tab.getAttribute("aria-controls")).classList.toggle("is-shown", isSelected);
+  });
+}
+
+async function openTab(tabs, tab, ask) {
+  if (!isUnlocked(tab)) {
+    if (!(await ask(tab.dataset.lock, NOTE_BEFORE_HANDOUT))) return;
+    tab.removeAttribute("data-lock");
+  }
+  selectTab(tabs, tab);
+}
+
+function setupTabs(ask) {
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  tabs.forEach((tab) => tab.addEventListener("click", () => openTab(tabs, tab, ask)));
+  selectTab(tabs, tabs[0]);
 }
 
 /* ---------- List / puzzle views ---------- */
@@ -148,8 +185,13 @@ function findPuzzle(hash) {
   return target && target.classList.contains("puzzle") ? target : null;
 }
 
+function findOpenPuzzle(hash) {
+  const puzzle = findPuzzle(hash);
+  return puzzle && isUnlocked(findTab(puzzle.dataset.group)) ? puzzle : null;
+}
+
 function showView(list, puzzles) {
-  const current = findPuzzle(location.hash);
+  const current = findOpenPuzzle(location.hash);
   list.hidden = Boolean(current);
   puzzles.forEach((puzzle) => { puzzle.classList.toggle("is-current", puzzle === current); });
   window.scrollTo(0, 0);
@@ -168,6 +210,7 @@ function setupViews(list, puzzles) {
   const canUseDialog = typeof HTMLDialogElement === "function";
   const ask = canUseDialog ? createAsker(askDialog).ask : askWithBrowser;
 
+  setupTabs(ask);
   const puzzles = Array.from(document.querySelectorAll(".puzzle"));
   puzzles.forEach((puzzle) => setupPuzzle(puzzle, ask));
   setupViews(document.querySelector("#list"), puzzles);

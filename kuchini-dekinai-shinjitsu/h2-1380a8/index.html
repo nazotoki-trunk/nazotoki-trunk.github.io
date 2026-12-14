@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#10261b">
 <title>ヒント｜謎解きディナー『口にできない真実』</title>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="../hint.css?v=1">
-<script src="../hint.js?v=1" defer></script>
+<link rel="stylesheet" href="../hint.css?v=2">
+<script src="../hint.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -18,7 +18,15 @@
 </header>
 <main id="main">
 <section id="list" aria-label="ヒント一覧">
-  <p class="lead">わからない項目を選んでください。ヒントは<strong>1段階ずつ</strong>表示されます。</p>
+  <p class="lead">わからない項目を選んでください。ヒントは<strong>1段階ずつ</strong>表示されます。新しい資料が配られたら、下のボタンで切り替えてください。</p>
+  <div class="tabs" role="group" aria-label="配布資料">
+    <button type="button" class="tab" data-group="env1" aria-controls="group-env1" aria-pressed="true"><span>1つ目の封筒</span></button>
+    <button type="button" class="tab" data-group="env2" aria-controls="group-env2" aria-pressed="false" data-lock="2つ目の封筒を受け取りましたか？"><span>2つ目の封筒</span><small>配布後</small></button>
+    <button type="button" class="tab" data-group="memo" aria-controls="group-memo" aria-pressed="false" data-lock="手帳とメモを受け取りましたか？"><span>手帳とメモ</span><small>配布後</small></button>
+    <button type="button" class="tab" data-group="final" aria-controls="group-final" aria-pressed="false" data-lock="最終捜査の資料を受け取りましたか？"><span>最終捜査</span><small>配布後</small></button>
+  </div>
+  <div class="group" id="group-env1" data-group="env1">
+  <h2 class="group-title">1つ目の封筒</h2>
   <ul class="picks">
     <li><a class="pick" href="#report-1"><span class="pick-text"><span class="pick-name">被害者情報報告書１</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#report-2"><span class="pick-text"><span class="pick-name">被害者情報報告書２</span><span class="pick-state"></span></span></a></li>
@@ -26,10 +34,20 @@
     <li><a class="pick" href="#tile-kakeru"><span class="pick-text"><span class="pick-name">「かけるもの」のタイルを選ぶ</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#report-3"><span class="pick-text"><span class="pick-name">被害者情報報告書３</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#report-4"><span class="pick-text"><span class="pick-name">被害者情報報告書４</span><span class="pick-state"></span></span></a></li>
+  </ul>
+  </div>
+  <div class="group" id="group-env2" data-group="env2">
+  <h2 class="group-title">2つ目の封筒（配布後）</h2>
+  <ul class="picks">
     <li><a class="pick" href="#hayashi-job"><span class="pick-text"><span class="pick-name">林友恵の職業</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#hayashi-age"><span class="pick-text"><span class="pick-name">林友恵の年齢</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#medicine"><span class="pick-text"><span class="pick-name">大原啓介が直前に飲んだ薬の名前</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#allergy"><span class="pick-text"><span class="pick-name">大原啓介のアレルギー</span><span class="pick-state"></span></span></a></li>
+  </ul>
+  </div>
+  <div class="group" id="group-memo" data-group="memo">
+  <h2 class="group-title">手帳とメモ（配布後）</h2>
+  <ul class="picks">
     <li><a class="pick" href="#memo"><span class="pick-text"><span class="pick-name">手帳のメモ</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#real-age"><span class="pick-text"><span class="pick-name">大原啓介の本当の年齢</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#changed-info"><span class="pick-text"><span class="pick-name">大原啓介の変わる情報</span><span class="pick-state"></span></span></a></li>
@@ -38,10 +56,16 @@
     <li><a class="pick" href="#from-to"><span class="pick-text"><span class="pick-name">「〇〇から〇〇」</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#tampering"><span class="pick-text"><span class="pick-name">改ざんに使われていたもの</span><span class="pick-state"></span></span></a></li>
     <li><a class="pick" href="#hayashi-home"><span class="pick-text"><span class="pick-name">林友恵の住居の特徴</span><span class="pick-state"></span></span></a></li>
+  </ul>
+  </div>
+  <div class="group" id="group-final" data-group="final">
+  <h2 class="group-title">最終捜査（配布後）</h2>
+  <ul class="picks">
     <li><a class="pick" href="#culprit"><span class="pick-text"><span class="pick-name">犯人の名前</span><span class="pick-state"></span></span></a></li>
   </ul>
+  </div>
 </section>
-<section class="puzzle" id="report-1" aria-labelledby="report-1-title">
+<section class="puzzle" id="report-1" data-group="env1" aria-labelledby="report-1-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="report-1-title">被害者情報報告書１</h2>
   <ol class="steps">
@@ -55,7 +79,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="report-2" aria-labelledby="report-2-title">
+<section class="puzzle" id="report-2" data-group="env1" aria-labelledby="report-2-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="report-2-title">被害者情報報告書２</h2>
   <ol class="steps">
@@ -69,7 +93,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="tile-seasoning" aria-labelledby="tile-seasoning-title">
+<section class="puzzle" id="tile-seasoning" data-group="env1" aria-labelledby="tile-seasoning-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="tile-seasoning-title">調味料のタイルを選ぶ</h2>
   <ol class="steps">
@@ -83,7 +107,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="tile-kakeru" aria-labelledby="tile-kakeru-title">
+<section class="puzzle" id="tile-kakeru" data-group="env1" aria-labelledby="tile-kakeru-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="tile-kakeru-title">「かけるもの」のタイルを選ぶ</h2>
   <ol class="steps">
@@ -97,7 +121,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="report-3" aria-labelledby="report-3-title">
+<section class="puzzle" id="report-3" data-group="env1" aria-labelledby="report-3-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="report-3-title">被害者情報報告書３</h2>
   <ol class="steps">
@@ -111,7 +135,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="report-4" aria-labelledby="report-4-title">
+<section class="puzzle" id="report-4" data-group="env1" aria-labelledby="report-4-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="report-4-title">被害者情報報告書４</h2>
   <ol class="steps">
@@ -125,7 +149,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="hayashi-job" aria-labelledby="hayashi-job-title">
+<section class="puzzle" id="hayashi-job" data-group="env2" aria-labelledby="hayashi-job-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="hayashi-job-title">林友恵の職業</h2>
   <ol class="steps">
@@ -139,7 +163,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="hayashi-age" aria-labelledby="hayashi-age-title">
+<section class="puzzle" id="hayashi-age" data-group="env2" aria-labelledby="hayashi-age-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="hayashi-age-title">林友恵の年齢</h2>
   <ol class="steps">
@@ -153,7 +177,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="medicine" aria-labelledby="medicine-title">
+<section class="puzzle" id="medicine" data-group="env2" aria-labelledby="medicine-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="medicine-title">大原啓介が直前に飲んだ薬の名前</h2>
   <p class="puzzle-lead">処方箋と電子お薬手帳アプリ画面（コピー）を見比べて、服用履歴を埋めていこう</p>
@@ -208,7 +232,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="allergy" aria-labelledby="allergy-title">
+<section class="puzzle" id="allergy" data-group="env2" aria-labelledby="allergy-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="allergy-title">大原啓介のアレルギー</h2>
   <ol class="steps">
@@ -222,7 +246,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="memo" aria-labelledby="memo-title">
+<section class="puzzle" id="memo" data-group="memo" aria-labelledby="memo-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="memo-title">手帳のメモ</h2>
   <ol class="steps">
@@ -283,7 +307,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="real-age" aria-labelledby="real-age-title">
+<section class="puzzle" id="real-age" data-group="memo" aria-labelledby="real-age-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="real-age-title">大原啓介の本当の年齢</h2>
   <ol class="steps">
@@ -297,7 +321,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="changed-info" aria-labelledby="changed-info-title">
+<section class="puzzle" id="changed-info" data-group="memo" aria-labelledby="changed-info-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="changed-info-title">大原啓介の変わる情報</h2>
   <ol class="steps">
@@ -311,7 +335,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="allergy-change" aria-labelledby="allergy-change-title">
+<section class="puzzle" id="allergy-change" data-group="memo" aria-labelledby="allergy-change-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="allergy-change-title">何アレルギーに変わるか</h2>
   <ol class="steps">
@@ -325,7 +349,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="ate" aria-labelledby="ate-title">
+<section class="puzzle" id="ate" data-group="memo" aria-labelledby="ate-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="ate-title">大原啓介が口にしたもの</h2>
   <ol class="steps">
@@ -339,7 +363,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="from-to" aria-labelledby="from-to-title">
+<section class="puzzle" id="from-to" data-group="memo" aria-labelledby="from-to-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="from-to-title">「〇〇から〇〇」</h2>
   <ol class="steps">
@@ -353,7 +377,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="tampering" aria-labelledby="tampering-title">
+<section class="puzzle" id="tampering" data-group="memo" aria-labelledby="tampering-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="tampering-title">改ざんに使われていたもの</h2>
   <ol class="steps">
@@ -368,7 +392,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="hayashi-home" aria-labelledby="hayashi-home-title">
+<section class="puzzle" id="hayashi-home" data-group="memo" aria-labelledby="hayashi-home-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="hayashi-home-title">林友恵の住居の特徴</h2>
   <ol class="steps">
@@ -382,7 +406,7 @@
   <button class="next" type="button" hidden></button>
   <p class="end-note" hidden>この項目のヒントは以上です</p>
 </section>
-<section class="puzzle" id="culprit" aria-labelledby="culprit-title">
+<section class="puzzle" id="culprit" data-group="final" aria-labelledby="culprit-title">
   <a class="back" href="#list">← 一覧へ戻る</a>
   <h2 id="culprit-title">犯人の名前</h2>
   <ol class="steps">
@@ -401,7 +425,7 @@
 <dialog class="ask" id="ask" aria-labelledby="ask-message">
   <form method="dialog">
     <p class="ask-message" id="ask-message"></p>
-    <p class="ask-note">一度表示すると、閉じても内容は見えたままになります。</p>
+    <p class="ask-note" id="ask-note"></p>
     <div class="ask-actions">
       <button class="ask-cancel" value="cancel">やめる</button>
       <button class="ask-ok" value="ok">表示する</button>
