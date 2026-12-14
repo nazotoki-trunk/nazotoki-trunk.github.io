@@ -6,36 +6,38 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#10261b">
 <title>第二幕 色名つき資料｜謎解きディナー『口にできない真実』</title>
-<link rel="stylesheet" href="../material-viewer.css?v=1">
-<script src="../material-viewer.js?v=1" defer></script>
+<link rel="stylesheet" href="../material-viewer.css?v=2">
+<script src="../material-viewer.js?v=2" defer></script>
+<noscript><style>.sheet[hidden] { display: block; } .sheet-tabs, .sheet-empty { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="page-head">
   <p class="event-name">謎解きディナー『口にできない真実』</p>
   <h1>第二幕 色名つき資料</h1>
-  <p class="lead">色の名前を書き添えた資料です。画像をタップすると拡大できます。</p>
+  <p class="lead">色の名前を書き添えた資料です。見たい資料のボタンを押すと、その資料だけが表示されます。</p>
 </header>
-<nav class="sheet-nav" aria-label="資料の一覧">
-  <ul><li><a href="#smartphone">スマートフォン</a></li><li><a href="#memo">暗証番号メモ</a></li></ul>
-</nav>
 <main id="main">
-  <section class="sheet" id="smartphone" aria-labelledby="smartphone-title">
-    <h2 id="smartphone-title"><span>スマートフォンのホーム画面（コピー）</span></h2>
+  <div class="sheet-tabs" role="tablist" aria-label="資料を選ぶ">
+    <button type="button" role="tab" id="tab-smartphone" aria-controls="smartphone" aria-selected="false" tabindex="-1">スマートフォン</button>
+    <button type="button" role="tab" id="tab-memo" aria-controls="memo" aria-selected="false" tabindex="-1">暗証番号メモ</button>
+  </div>
+  <p class="sheet-empty">上のボタンから、見たい資料を選んでください。</p>
+  <section class="sheet" id="smartphone" role="tabpanel" aria-labelledby="tab-smartphone" hidden>
+    <h2><span>スマートフォンのホーム画面（コピー）</span></h2>
     <figure>
-      <a class="sheet-link portrait" href="img/smartphone.webp"><img src="img/smartphone-m.webp" width="900" height="1277" alt="スマートフォンのホーム画面（コピー）（色名つき）" fetchpriority="high"></a>
+      <a class="sheet-link portrait" href="img/smartphone.webp"><img src="img/smartphone-m.webp" width="900" height="1277" alt="スマートフォンのホーム画面（コピー）（色名つき）" loading="lazy"></a>
       <figcaption>タップで拡大</figcaption>
     </figure>
   </section>
-  <section class="sheet" id="memo" aria-labelledby="memo-title">
-    <h2 id="memo-title"><span>手帳の暗証番号メモ</span></h2>
+  <section class="sheet" id="memo" role="tabpanel" aria-labelledby="tab-memo" hidden>
+    <h2><span>手帳の暗証番号メモ</span></h2>
     <figure>
       <a class="sheet-link portrait" href="img/memo.webp"><img src="img/memo-m.webp" width="900" height="1273" alt="手帳の暗証番号メモ（色名つき）" loading="lazy"></a>
       <figcaption>タップで拡大</figcaption>
     </figure>
   </section>
 </main>
-<footer class="page-foot"><a href="#main">ページの先頭へ</a></footer>
 <dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
   <div class="zoom-bar">
     <p class="zoom-title" id="zoom-title"></p>
